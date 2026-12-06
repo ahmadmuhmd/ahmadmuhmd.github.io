@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232e5da8'/%3E%3Cpath d='M13 12h17l-3 6H10zM13 22h17l-3 6H10z' fill='%23e4f43c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,0..100;1,9..144,500..700,0..100&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 /* VOICE  music-artist retrospective: loud, editorial, scroll-told
    IDEA   one life told like a discography: gate, feature, name, chapters
@@ -19,6 +19,7 @@
 :root{--blue:#2e5da8;--navy:#1f3a8f;--red:#d32f2a;--cream:#ebe7dc;--lime:#e4f43c;--yel:#f5c400;--ink:#151515;--D:'Anton',Impact,'Arial Narrow',sans-serif;--T:'Inter',system-ui,sans-serif;--S:'Instrument Serif',Georgia,serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 var(--T);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:auto}
 body.locked{overflow:hidden;height:100vh}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -52,13 +53,13 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .gate{position:fixed;inset:0;z-index:60;background:var(--blue);overflow:hidden}
 .gate .bars{position:absolute;left:50%;top:44%;width:min(94vw,165vh);transform:translate(-50%,-50%)}
 .gate .bars path{fill:var(--cream)}
-.gate .bars{z-index:1}.gate .meW{z-index:2}.gate .bars.front{z-index:3;top:47%;pointer-events:none;filter:drop-shadow(0 -10px 18px rgba(0,0,0,.18))}.gate .enter{z-index:4}
+.gate .bars{z-index:1}.gate .slot{position:absolute;inset:0;z-index:2;clip-path:inset(0 0 30% 0)}.gate .bars.front{z-index:3;top:47%;pointer-events:none;filter:drop-shadow(0 -10px 18px rgba(0,0,0,.18))}.gate .enter{z-index:4}
 .gate .bars .b1{animation:barL 1.1s cubic-bezier(.2,.8,.2,1) both}
 .gate .bars .b2{animation:barR 1.1s .12s cubic-bezier(.2,.8,.2,1) both}
 @keyframes barL{from{transform:translateX(-110%)}}
 @keyframes barR{from{transform:translateX(110%)}}
-.gate .meW{position:absolute;left:50%;bottom:0;height:min(94vh,118vw);aspect-ratio:999/1018;transform:translateX(-50%);animation:rise 1.2s .25s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{transform:translate(-50%,40%);opacity:0}}
+.gate .meW{position:absolute;left:50%;bottom:0;height:min(94vh,118vw);aspect-ratio:999/1018;transform:translateX(-50%);animation:rise 1.6s .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{transform:translate(-50%,80%)}}
 .gate .me{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 24px 40px rgba(0,0,0,.25));will-change:transform}
 .gtop{position:absolute;top:16px;left:max(1.6vw,14px);right:max(1.6vw,14px);display:flex;justify-content:space-between;color:var(--cream);font:600 11px var(--T);letter-spacing:.05em;text-transform:uppercase;z-index:3;animation:fade .8s .9s both}
 .gtop i{font:italic 15px var(--S);text-transform:none;letter-spacing:0;color:var(--lime)}
@@ -86,7 +87,7 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .gate.go .enter,.gate.go .gtop{opacity:0;transition:opacity .3s}
 
 /* feature → name */
-.feat{height:190vh;position:relative}
+.feat{height:165vh;position:relative}
 .feat .pin{background:var(--cream)}
 .head{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);text-align:center;color:var(--lime);white-space:nowrap}
 .head .date{display:block;text-align:left;font:italic clamp(16px,1.7vw,24px)/1 var(--S);margin:0 0 .6vw .4vw}
@@ -103,11 +104,18 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .inkm{position:absolute;inset:0;width:100%;height:100%}
 .nm{position:absolute;left:0;top:0;font-family:var(--D);font-size:var(--fs,18vw);line-height:normal;color:var(--red);text-transform:uppercase;white-space:nowrap;z-index:1;will-change:transform}
 .idx{position:absolute;left:0;right:0;color:var(--navy);z-index:2}
-.idx a{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px;font:clamp(24px,2.5vw,38px)/.95 var(--D);text-transform:uppercase}
-.idx a span:first-child{text-align:right;font:italic 13px var(--S);text-transform:none;color:var(--red);opacity:0;transition:opacity .3s}
-.idx small{font:500 11px var(--T);text-transform:none;color:var(--ink)}
-.idx a:hover{color:var(--red)}.idx a:hover span:first-child{opacity:1}
+.idx a{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px;font:clamp(18px,1.85vw,29px)/.98 var(--D);text-transform:uppercase}
+.idx a span:first-child{text-align:right;font:italic clamp(12px,1vw,14px) var(--S);text-transform:none;color:var(--red)}
+.idx small{font:500 10px var(--T);text-transform:none;color:var(--ink)}
+.idx a{pointer-events:none;cursor:default}
 
+/* scroll cue + locked nav until the intro is scrolled through */
+.scue{position:absolute;left:max(1.6vw,14px);bottom:4vh;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--navy);font:600 10px var(--T);letter-spacing:.22em;text-transform:uppercase;z-index:3;opacity:0;pointer-events:none}
+.scue span{writing-mode:vertical-rl}
+.scue i{display:block;width:2px;height:44px;background:linear-gradient(var(--red),var(--red)) no-repeat 0 -44px/2px 50%;animation:drip 1.5s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drip{to{background-position:0 66px}}
+.nav a.hm,#menuBtn{transition:opacity .6s}
+body:not(.free) .nav a.hm,body:not(.free) #menuBtn{opacity:0;pointer-events:none}
 /* story */
 .story{padding:18vh max(5vw,16px) 8vh;text-align:center;position:relative}
 .story .lead{max-width:1060px;margin:0 auto;font:600 clamp(28px,3.9vw,60px)/1.12 var(--T);letter-spacing:-.025em;text-wrap:balance}
@@ -124,7 +132,7 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .story h2{margin-top:12vh;font-size:clamp(34px,3.4vw,52px)}
 
 /* circle transition */
-.circ{height:230vh;position:relative}
+.circ{height:150vh;position:relative}
 .circ svg{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)}
 .circ .cap{position:absolute;left:0;right:0;top:calc(50% + 100px);text-align:center;font:italic 22px var(--S);color:var(--navy)}
 .roots{background:var(--navy);color:var(--cream);padding:2vh max(3vw,14px) 12vh;position:relative;overflow:hidden;text-align:center}
@@ -136,7 +144,7 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .rgrid figcaption,.wall figcaption,.trio figcaption{margin-top:10px;font:500 13px var(--T);text-align:left}
 
 /* abroad */
-.abroad{background:var(--red);color:var(--cream);position:relative;padding-bottom:14vh;overflow:hidden}
+.abroad{background:var(--red);color:var(--cream);position:relative;padding:11vh 0 14vh;overflow:hidden}
 .odo{display:flex;justify-content:center;font:clamp(140px,25vw,400px)/1 var(--D);height:1em;overflow:hidden;padding-top:0}
 .odo .col{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
 .odo .col span{height:1em;line-height:1;display:block;text-align:center}
@@ -148,7 +156,7 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .wall .col{display:grid;gap:clamp(14px,2vw,28px);will-change:transform}
 
 /* bleed */
-.bleed{height:150vh;position:relative}
+.bleed{height:135vh;position:relative}
 .bleed .pin{background:var(--red)}
 .bleed .im{position:absolute;inset:0}
 .bleed img{width:100%;height:100%;object-fit:cover}
@@ -297,6 +305,16 @@ h1,h2,h3,p,figure{margin:0;font-weight:400}
 .btn i{width:36px;height:2px;background:currentColor;transition:width .3s}.btn:hover i{width:64px}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(1.6vw,14px) 74px;font:600 11px var(--T);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid rgba(0,0,0,.12)}
 
+/* premium serif for the multi-line statement headlines */
+h2.P{font-family:'Fraunces',Georgia,serif;font-weight:600;font-variation-settings:'opsz' 144,'SOFT' 60;letter-spacing:-.025em;text-transform:none}
+h2.P .ln{padding-bottom:.16em;margin-bottom:-.16em}
+.ab h2.P{font-size:clamp(58px,9.4vw,168px);line-height:.96}
+.stack h2.P{font-size:clamp(46px,6.8vw,128px);line-height:.98}
+.bh h2.P{font-size:clamp(54px,7.6vw,138px);line-height:.96}
+.bh h2.P .by{font-size:.5em;vertical-align:.3em;margin-right:.18em}
+.quote h2.P{font-size:clamp(46px,7vw,132px);line-height:1}
+.fin h2.P{font-size:clamp(62px,10.5vw,196px);line-height:.96}
+@media (max-width:760px){.stack h2.P{font-size:9.6vw;z-index:3}}
 /* menu + lightbox */
 .menu{position:fixed;inset:0;z-index:55;background:var(--red);color:var(--cream);display:grid;place-items:center;text-align:center;clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
 .menu.open{clip-path:inset(0 0 0 0)}
@@ -311,7 +329,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
 @media (max-width:760px){
   .gate .bars.front{top:68%}
-  .nav{grid-template-columns:1fr auto 1fr}.nav .hm{display:none}
+  .nav{grid-template-columns:1fr auto 1fr}.nav .hm{display:none}.nav .c{grid-column:2}.nav #menuBtn{grid-column:3}
   .gate .meW{height:min(78vh,135vw)}
   .badge,.badge-c{display:none}
   .gtop span:last-child{display:none}
@@ -330,7 +348,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <div class="gate" id="gate" role="dialog" aria-label="Enter Ahmad's portfolio">
   <div class="gtop"><span>Ahmad — portfolio</span><i>Pakistan ⇄ USA</i><span>Intended major: CS</span></div>
   <svg class="bars" id="bars" viewBox="0 0 1000 620" aria-hidden="true"><path class="b1" d="M190 40 H930 L860 230 H120 Z"/></svg>
-  <div class="meW"><img class="me" id="me" src="img/ahmad_cut.webp" alt="Ahmad" fetchpriority="high"></div>
+  <div class="slot" id="slot"><div class="meW"><img class="me" id="me" src="img/ahmad_cut.webp" alt="Ahmad" fetchpriority="high"></div></div>
   <svg class="bars front" viewBox="0 0 1000 620" aria-hidden="true"><path class="b2" d="M80 372 H820 L768 520 H28 Z"/></svg>
   <button class="enter" id="enter"><i></i>Enter<i></i></button>
 </div>
@@ -367,6 +385,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
       <a href="#abroad"><span>chapter two</span>Abroad<small>2024 — 2025</small></a>
       <a href="#build"><span>chapter three</span>Build<small>2024 — Now</small></a>
     </div>
+    <div class="scue" id="scue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </div>
 </section>
 
@@ -374,7 +393,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <section class="story" id="story">
   <p class="lead" id="lead">Born and raised in <span class="w hl">Pakistan</span><span class="chip"><img src="img/pins.webp" alt=""></span>. Shaped by a year in the <span class="w hl">United States</span><span class="chip"><img src="img/band.webp" alt=""></span>. Music, sport, steel, wood, silver and code<span class="chip"><img src="img/beads.webp" alt=""></span> — a life told in moments.</p>
   <div class="marq" aria-hidden="true">
-    <div class="row r1" id="m1">Music • <span class="o">Sport</span> • Steel • <span class="o">Wood</span> • Silver • <span class="o">Code</span> • Music • <span class="o">Sport</span> • Steel •</div>
+    <div class="row r1" id="m1">Music • <span class="o">Sport</span> • Code • <span class="o">Wood</span> • Silver • <span class="o">Steel</span> • Music • <span class="o">Sport</span> • Code •</div>
     <div class="row r2" id="m2"><span class="o">Pakistan</span> ⇄ USA • <span class="o">Pakistan</span> ⇄ USA • <span class="o">Pakistan</span> ⇄ USA •</div>
   </div>
   <h2 class="D"><span class="ln"><span>The story</span></span></h2>
@@ -406,7 +425,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <section class="abroad" id="abroad">
   <div class="odo" id="odo" aria-label="2024"></div>
   <div class="ab">
-    <h2 class="D"><span class="ln"><span>One year</span></span><span class="ln"><span>away.</span></span></h2>
+    <h2 class="P"><span class="ln"><span>One year</span></span><span class="ln"><span>away.</span></span></h2>
     <p>An exchange year in the United States. <b>A host family</b>, a marching band, a soccer team, a dog — and <b>a second home.</b></p>
   </div>
   <div class="wall">
@@ -435,7 +454,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 
 <section class="stack" id="stackA">
   <div class="yr"><span class="ln"><span>2025</span></span></div>
-  <h2 class="D"><span class="ln"><span>#33,</span></span><span class="ln"><span>on the pitch,</span></span><span class="ln"><span>in the pit,</span></span><span class="ln"><span>all in.</span></span></h2>
+  <h2 class="P"><span class="ln"><span>#33,</span></span><span class="ln"><span>on the pitch,</span></span><span class="ln"><span>in the pit,</span></span><span class="ln"><span>all in.</span></span></h2>
   <figure class="pop fr zoom" style="left:3vw;top:20vh;aspect-ratio:16/9;--r:-4deg" data-cap="Number 33, on the pitch."><img src="img/soccer.webp" alt="Ahmad in a white number 33 kit with the ball" loading="lazy"></figure>
   <figure class="pop fr zoom" style="right:3vw;top:34vh;aspect-ratio:2/3;--r:5deg" data-cap="Senior night, with my host parents."><img src="img/senior.webp" alt="Ahmad in a black number 33 kit with his host parents" loading="lazy" style="object-position:50% 30%"></figure>
   <figure class="pop fr zoom" style="left:5vw;bottom:6vh;aspect-ratio:3/4;--r:3deg" data-cap="Thank-you notes, with pins from home."><img src="img/cards.webp" alt="Handwritten thank-you cards with Pakistan flag pins" loading="lazy"></figure>
@@ -454,7 +473,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <svg class="splash" id="splash" viewBox="0 0 1600 190" preserveAspectRatio="none" aria-hidden="true"></svg>
 <section class="build" id="build">
   <div class="bh">
-    <h2 class="D"><span class="ln"><span>Steel,</span></span><span class="ln"><span>wood &amp;</span></span><span class="ln"><span>silver</span></span><span class="ln"><span><span class="by">by</span>hand</span></span></h2>
+    <h2 class="P"><span class="ln"><span>Steel,</span></span><span class="ln"><span>wood &amp;</span></span><span class="ln"><span>silver</span></span><span class="ln"><span><span class="by">by</span>hand</span></span></h2>
     <div class="media">
       <figure class="fr y zoom" style="aspect-ratio:.78;position:relative" data-cap="Four beads, four iterations.">
         <img src="img/beads.webp" alt="Four practice weld beads, each neater than the last" loading="lazy">
@@ -519,7 +538,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 </section>
 
 <section class="quote" id="quote">
-  <h2 class="D"><span class="ln"><span><span class="q">“</span>Life’s too short</span></span><span class="ln"><span>to not be</span></span><span class="ln"><span>awesome.<span class="q">”</span></span></span></h2>
+  <h2 class="P"><span class="ln"><span><span class="q">“</span>Life’s too short</span></span><span class="ln"><span>to not be</span></span><span class="ln"><span>awesome.<span class="q">”</span></span></span></h2>
   <p>— Ahmad</p>
 </section>
 
@@ -557,7 +576,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 </section>
 
 <section class="fin" id="fin">
-  <h2 class="D"><span class="ln"><span>Next:</span></span><span class="ln"><span>your</span></span><span class="ln"><span>campus.</span></span></h2>
+  <h2 class="P"><span class="ln"><span>Next:</span></span><span class="ln"><span>your</span></span><span class="ln"><span>campus.</span></span></h2>
   <p>Thank you — shukriya.</p>
   <button class="btn" id="toTop"><i></i>Back to the top<i></i></button>
 </section>
@@ -599,6 +618,9 @@ function enter(){
     if(e<up+down)requestAnimationFrame(f);else inkOver.remove()})(t0);
 }
 $('#enter').onclick=enter;
+const slot=$('#slot'),fbar=$('.gate .bars.front');
+function slotClip(){if(!gate.isConnected)return;const r=fbar.getBoundingClientRect(),ty=parseFloat((fbar.style.translate||'0 0').split(' ')[1])||0,y=r.top-ty+r.height*(446/620);slot.style.clipPath=`inset(0 0 ${Math.max(0,innerHeight-y).toFixed(1)}px 0)`}
+slotClip();addEventListener('resize',slotClip);
 addEventListener('wheel',e=>{if(!entered&&e.deltaY>0)enter()},{passive:true});
 addEventListener('keydown',e=>{if(!entered&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))enter()});
 let ty0=0;addEventListener('touchstart',e=>ty0=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(!entered&&ty0-e.touches[0].clientY>30)enter()},{passive:true});
@@ -617,7 +639,7 @@ function metrics(){
 }
 
 /* ---------- feature → name ---------- */
-const feat=$('#feat'),frameEl=$('#frame'),frB=$('#frB'),L=$('#nmL'),R=$('#nmR'),idx=$('#idx'),nav=$('#nav');
+const scue=$('#scue'),feat=$('#feat'),frameEl=$('#frame'),frB=$('#frB'),L=$('#nmL'),R=$('#nmR'),idx=$('#idx'),nav=$('#nav');
 let introT=0;const inkG=$('#inkG');{const r=seed(23);let h='';for(let i=0;i<22;i++){const x=150+(r()-.5)*240,y=170+(r()-.5)*300,rad=40+r()*70;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="0" data-r="${rad.toFixed(0)}" data-d="${(r()*.35).toFixed(2)}"/>`}h+='<circle cx="150" cy="200" r="0" data-r="260" data-d=".45"/>';inkG.innerHTML=h}
 const inkC=$$('circle',inkG);
 function startIntro(){const t0=performance.now(),dur=RM?1:2000;(function f(t){introT=cl((t-t0)/dur);featFrame();if(introT<1)requestAnimationFrame(f)})(t0)}
@@ -626,25 +648,25 @@ function featFrame(){
   const c=eio(cl(introT/.6)), d=ease(cl((introT-.7)/.3));
   const cx=vw/2, cy=vh*(mob?.44:.46);
   const Hc=mob?Math.min(vh*.4,vw*.62/.75):Math.min(vh*.56,vw*.25/.75), Wc=Hc*.75;
-  const ex=ease(cl((p-.3)/.65));
+  const ex=p, sm=t=>t*t*(3-2*t);
   const sc=lerp(.82,1,c)*(1+ex*.12), w=Wc, h=Hc;
   inkC.forEach(o=>{const k=ease(cl((introT-.25-+o.dataset.d)/.45));o.setAttribute('r',(+o.dataset.r*k).toFixed(1))});
   frameEl.style.width=w+'px'; frameEl.style.height=h+'px';
-  frameEl.style.transform=`translate(${cx-w/2}px,${cy-h/2-ex*vh*.06}px) scale(${sc})`;
+  frameEl.style.transform=`translate(${cx-w/2}px,${cy-h/2-ex*vh*.08}px) scale(${sc})`;
   frameEl.style.opacity=cl(c*4);
   const g=mob?vh*.012:vw*.018;
   const fs=mob?Math.min(vw*.3,(vh-Hc)/2*.5/M.cap):Math.min(vh*.42/M.cap*.62,((vw-Wc)/2-g-vw*.035)/M.mad);
   L.style.fontSize=R.style.fontSize=fs+'px';
   const k=fs, slide=(1-c)*vw*.55+ex*vw*.25, sw=w*sc;
   if(!mob){
-    const top=cy-(M.base-M.cap/2)*k-ex*vh*.06;
+    const top=cy-(M.base-M.cap/2)*k-ex*vh*.08;
     L.style.transform=`translate(${cx-sw/2-g-M.ah*k-slide}px,${top}px)`; R.style.transform=`translate(${cx+sw/2+g+slide}px,${top}px)`;
   } else {
     const hh=h*sc;
     L.style.transform=`translate(${cx-M.ah*k/2-slide}px,${cy-hh/2-g-M.base*k}px)`; R.style.transform=`translate(${cx-M.mad*k/2+slide}px,${cy+hh/2+g+M.cap*k-M.base*k}px)`;
   }
-  L.style.opacity=R.style.opacity=cl(c*1.5)*(1-ex);
-  idx.style.top=(cy+Hc/2+(mob?g*2+M.cap*fs+14:28))+'px'; idx.style.opacity=d*(1-cl(ex*1.6)); idx.style.transform=`translateY(${(1-d)*24}px)`; idx.style.pointerEvents=d>.8&&ex<.3?'auto':'none';
+  L.style.opacity=R.style.opacity=cl(c*1.5)*(1-sm(cl(p/.85)));
+  idx.style.top=(cy+Hc/2+(mob?g*2+M.cap*fs+14:28))+'px'; idx.style.opacity=d*(1-sm(cl(p*2)));scue.style.opacity=d*(1-cl(p*6)); idx.style.transform=`translateY(${(1-d)*24}px)`; idx.style.pointerEvents=d>.8&&p<.3?'auto':'none';
 }
 
 /* ---------- story fill + marquee ---------- */
@@ -660,7 +682,7 @@ function storyFrame(){
 
 /* ---------- circle ---------- */
 const circ=$('#circ'),csvg=$('#circSvg'),moon=$('#moon'),ccap=$('#ccap');
-function circFrame(){const p=RM?1:prog(circ),s=lerp(1,Math.hypot(vw,vh)/70,eio(cl((p-.12)/.75)));csvg.style.transform=`translate(-50%,-50%) scale(${s})`;moon.style.opacity=1-cl((s-1.5)/2.5);ccap.style.opacity=1-cl(p*5)}
+function circFrame(){const r=circ.getBoundingClientRect(),q=RM?1:cl((vh*.3-r.top)/(r.height-vh*.7)),k=q*q*(3-2*q),big=Math.hypot(vw,vh)/70,s=Math.pow(big,k);csvg.style.transform=`translate(-50%,-50%) scale(${s})`;moon.style.opacity=1-cl((s-1.4)/1.8);ccap.style.opacity=1-cl(q*4)}
 
 /* ---------- odometer ---------- */
 const odo=$('#odo');odo.innerHTML=[0,1,2,3].map(()=>`<div class="col">${'0123456789'.split('').map(d=>`<span>${d}</span>`).join('')}</div>`).join('');
@@ -679,7 +701,8 @@ function bleedFrame(){bleeds.forEach(b=>{const p=RM?1:prog(b),im=$('.im',b),img=
 
 /* ---------- nav colour + progress ---------- */
 const darks=[$('#roots'),abroad,$('#build'),$('#quote'),$('#research'),...bleeds];
-function navFrame(){const y=24;let inv=false;darks.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)inv=true});
+const rootsEl=$('#roots');let free=false;
+function navFrame(){if(!free&&rootsEl.getBoundingClientRect().top<vh*.6){free=true;document.body.classList.add('free')}const y=24;let inv=false;darks.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)inv=true});
   const cr=circ.getBoundingClientRect();if(cr.top<y&&cr.bottom>y&&prog(circ)>.5)inv=true;
   nav.classList.toggle('inv',inv);$('#prog').style.transform=`scaleX(${scrollY/((document.documentElement.scrollHeight-vh)||1)})`}
 
@@ -703,13 +726,37 @@ addEventListener('resize',layout);document.fonts?.ready.then(layout);addEventLis
 /* ---------- menu, top ---------- */
 const menu=$('#menu'),setM=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o)};
 $('#menuBtn').onclick=()=>setM(true);$('#menuX').onclick=()=>setM(false);$$('a',menu).forEach(a=>a.onclick=()=>setM(false));
-const toTop=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});$('#fab').onclick=toTop;$('#toTop').onclick=toTop;
+const toTop=()=>goTo(0);$('#fab').onclick=toTop;$('#toTop').onclick=toTop;
 
 /* ---------- lightbox ---------- */
 const lb=$('#lb'),li=$('#lbImg');
 $$('.zoom').forEach(f=>f.addEventListener('click',e=>{if(e.target.closest('.hot'))return;const ims=$$('img',f),im=ims[ims.length-1];li.src=im.currentSrc||im.src;li.alt=im.alt;lb.classList.add('open');if(!RM)li.animate([{transform:'scale(.85)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'})}));
 const closeLb=()=>lb.classList.remove('open');$('#lbX').onclick=closeLb;lb.onclick=e=>{if(e.target===lb)closeLb()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();setM(false)}});
+
+/* ---------- smooth scroll: a bit more travel per wheel notch, eased ---------- */
+const SS=!RM&&matchMedia('(pointer:fine)').matches;
+let sT=scrollY,sC=scrollY,sRun=false,sLast=0,sAuto=null;
+const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+function sStep(t){
+  const dt=Math.min(50,sLast?t-sLast:16);sLast=t;
+  if(sAuto){const k=cl((t-sAuto.t0)/sAuto.dur);sC=lerp(sAuto.from,sAuto.to,eio(k));if(k>=1){sAuto=null;sT=sC}}
+  else sC+=(sT-sC)*(1-Math.exp(-dt/110));
+  if(!sAuto&&Math.abs(sT-sC)<.3){sC=sT;sRun=false}
+  scrollTo(0,sC);frame();
+  if(sRun)requestAnimationFrame(sStep);else sLast=0;
+}
+function sKick(){if(!sRun){sRun=true;sLast=0;requestAnimationFrame(sStep)}}
+addEventListener('wheel',e=>{
+  if(!SS||!entered||document.body.classList.contains('locked')||e.ctrlKey||menu.classList.contains('open')||lb.classList.contains('open'))return;
+  e.preventDefault();
+  const d=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?vh:1);
+  if(!sRun){sC=sT=scrollY}
+  sAuto=null;sT=cl(sT+d*1.3,0,maxY());sKick();
+},{passive:false});
+addEventListener('scroll',()=>{if(!sRun)sC=sT=scrollY},{passive:true});
+function goTo(y){y=cl(y,0,maxY());if(RM){scrollTo(0,y);return}const dist=Math.abs(y-scrollY);sAuto={from:scrollY,to:y,t0:performance.now(),dur:Math.min(2800,700+dist*.3)};sT=y;sC=scrollY;sKick()}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href'),t=h==='#top'?null:$(h);if(h!=='#top'&&!t)return;e.preventDefault();setM(false);goTo(t?t.getBoundingClientRect().top+scrollY:0)}));
 
 /* ---------- hotspots, tilt, chair, video ---------- */
 $$('.hot').forEach(h=>h.addEventListener('click',e=>{e.stopPropagation();$$('.hot').forEach(o=>o!==h&&o.classList.remove('on'));h.classList.toggle('on')}));
