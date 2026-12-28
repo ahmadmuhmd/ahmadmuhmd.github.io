@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%232e5da8'/%3E%3Cpath d='M13 12h17l-3 6H10zM13 22h17l-3 6H10z' fill='%23e4f43c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,0..100;1,9..144,500..700,0..100&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,0..100;1,9..144,500..700,0..100&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 /* VOICE  music-artist retrospective: loud, editorial, scroll-told
    IDEA   one life told like a discography: gate, feature, name, chapters
@@ -17,7 +17,7 @@
    COLOUR blue field, cream ground, navy type, red, lime, yellow frames
    TYPE   Anton + Inter + Instrument Serif italic
    LAYOUT pinned full-screen scenes, centred compositions, stacked type */
-:root{--blue:#2e5da8;--navy:#1f3a8f;--red:#d32f2a;--cream:#ebe7dc;--lime:#e4f43c;--yel:#f5c400;--ink:#151515;--D:'Anton',Impact,'Arial Narrow',sans-serif;--T:'Inter',system-ui,sans-serif;--S:'Instrument Serif',Georgia,serif;color-scheme:light}
+:root{--blue:#2e5da8;--navy:#1f3a8f;--red:#d32f2a;--cream:#ebe7dc;--lime:#e4f43c;--yel:#f5c400;--ink:#151515;--D:'Fraunces',Georgia,serif;--T:'Inter',system-ui,sans-serif;--S:'Instrument Serif',Georgia,serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 var(--T);overflow-x:clip;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:auto}
@@ -344,33 +344,39 @@ h2.P .ln{padding-bottom:.16em;margin-bottom:-.16em}
 /* ============ the guided version ============ */
 .abroad .wall{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lb figcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:var(--cream);font:italic 20px var(--S);padding:0 16px}
-.enter2{position:absolute;left:50%;top:calc(70% + 36px);transform:translateX(-50%);z-index:4;background:var(--cream);border:0;border-radius:999px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;font:600 14px/1.3 var(--T);padding:7px 14px;cursor:pointer;animation:fade .8s 1.4s both;transition:color .25s;white-space:nowrap}
-.enter2:hover{color:var(--red)}
-.gate.go .enter2{opacity:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
 
 .nav{transition:color .4s,opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .nav.away{transform:translateY(-110%)}
 /* route bar: where am I in the story */
-.route{position:fixed;left:50%;bottom:14px;z-index:41;transform:translate(-50%,90px);width:min(940px,calc(100vw - 170px));height:46px;display:grid;grid-template-columns:225px 1fr;align-items:center;background:var(--navy);color:var(--cream);border-radius:23px;box-shadow:0 0 0 1.5px rgba(235,231,220,.28);overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-body.free .route{transform:translate(-50%,0)}
-.route .wh{padding-left:20px;font:italic 18px/1 var(--S);color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.route ol{list-style:none;margin:0;padding:0 22px 0 0;display:flex;justify-content:space-between;position:relative;height:100%;align-items:center}
-.route li button{background:none;border:0;color:inherit;font:600 13px/1 var(--T);padding:14px 4px;cursor:pointer;opacity:.6;transition:opacity .25s,color .25s}
-.route li button:hover,.route li.done button{opacity:1}
-.route li.on button{opacity:1;color:var(--lime)}
-.route .rl{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--lime)}
-.route .pl{position:absolute;left:0;bottom:0;width:20px;height:20px;margin:0 0 -8px -10px;fill:var(--lime);will-change:transform}
+.route{position:fixed;left:50%;bottom:16px;z-index:41;transform:translate(-50%,90px);width:min(900px,calc(100vw - 170px));height:48px;display:grid;grid-template-columns:auto 1fr;align-items:stretch;background:#14204d;color:var(--cream);border-radius:12px;box-shadow:0 0 0 1px rgba(235,231,220,.16),0 10px 30px rgba(12,18,45,.22);transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+body.rt .route{transform:translate(-50%,0)}
+.route .wh{width:206px;padding:0 18px;display:flex;align-items:center;font:500 13px/1.2 var(--T);white-space:nowrap;border-right:1px solid rgba(235,231,220,.14)}
+.route ol{list-style:none;margin:0;padding:0 16px;display:flex;justify-content:space-between;position:relative}
+.route li{position:relative}
+.route li button{height:100%;background:none;border:0;color:inherit;font:500 12.5px/1 var(--T);padding:11px 6px 0;display:block;cursor:pointer;opacity:.5;transition:opacity .4s}
+.route li button:hover,.route li.done button{opacity:.8}
+.route li.on button{opacity:1}
+.route li::after{content:"";position:absolute;left:50%;top:34px;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#5d6890;transition:background .5s .3s;pointer-events:none}
+.route li.done::after{background:var(--cream)}
+.route ol::before,.route .rl{content:"";position:absolute;top:33.5px;height:1px;left:var(--a,0);width:var(--b,100%);background:#46527e;pointer-events:none}
+.route .rl{background:var(--cream);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.55,0,.15,1)}
+.route .pl{position:absolute;left:0;top:34px;width:20px;height:20px;margin:-10px;z-index:2;pointer-events:none;transition:transform 1.1s cubic-bezier(.55,0,.15,1);overflow:visible}
+.route .pl path{fill:var(--lime);stroke:#14204d;stroke-width:3;paint-order:stroke;transform-origin:12.55px 12px;transition:transform .45s}
+.route .pl.bk path{transform:scaleX(-1)}
+.route.away .pl{visibility:hidden}
 .route .n{display:none}
+#sky2{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
 
 /* flight */
 .fly{background:var(--navy);color:var(--cream);height:240vh;position:relative}
 .fly.back{height:190vh}
 .fly canvas{position:absolute;inset:0;width:100%;height:100%}
-.fly .from,.fly .to{position:absolute;top:50%;transform:translateY(-50%);width:min(24vw,330px);font:italic clamp(22px,2.4vw,38px)/1.1 var(--S)}
-.fly .from{left:max(4vw,16px)}.fly .to{right:max(4vw,16px);text-align:right;color:var(--lime)}
-.fly .km{position:absolute;left:0;right:0;bottom:11vh;text-align:center;font-size:clamp(54px,8vw,130px)}
-.fly .km small{font:italic .3em var(--S);text-transform:none;margin-left:.3em}
+.fly .from,.fly .to{position:absolute;top:43%;transform:translateY(-50%);width:min(23vw,300px);font:600 clamp(24px,2.5vw,42px)/1.04 'Fraunces',Georgia,serif;letter-spacing:-.02em}
+.fly .from small,.fly .to small{display:block;margin-top:14px;font:500 13px/1 var(--T);letter-spacing:0;opacity:.7}
+.fly .from{left:max(5vw,16px)}.fly .to{right:max(5vw,16px);text-align:right}
+.fly .km{position:absolute;left:0;right:0;bottom:max(11vh,84px);text-align:center;font:clamp(40px,8.4vh,88px)/1 var(--D);font-variant-numeric:tabular-nums}
+.fly .km small{display:block;margin-top:9px;font:500 14px/1 var(--T);opacity:.75}
 .fly .bye{position:absolute;right:max(5vw,16px);top:50%;width:min(27vw,340px);margin:0;transform:translateY(-50%) rotate(3deg)}
 .fly .bye figcaption{margin-top:10px;font:500 13px var(--T)}
 .fly.back .km{text-align:left;left:max(4vw,16px);bottom:auto;top:50%;transform:translateY(-50%);font-size:clamp(46px,5.6vw,100px);line-height:.95;right:auto;font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.025em;text-transform:none}
@@ -392,15 +398,16 @@ body.free .route{transform:translate(-50%,0)}
 .mpick button:hover{opacity:1}.mpick button.on{opacity:1;color:var(--red);transform:translateY(2px) scale(1.15)}
 
 /* one week */
-.week{background:var(--yel);color:var(--navy);padding:9vh max(4vw,16px) 17vh}
-.week .wrap{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center}
+.week{height:400vh}.week .pin{display:grid;align-items:center;padding:3vh 0 74px}
+.week{background:var(--yel);color:var(--navy);padding:0 max(4vw,16px)}
+.week .wrap{width:100%;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4vw;align-items:center}
 .week h2.P{font-size:clamp(42px,4.5vw,80px);line-height:.98}
 .week .lede{margin-top:22px;font:500 clamp(16px,1.3vw,19px)/1.5 var(--T);max-width:26em;color:var(--ink)}
 .picks{margin-top:4vh;display:grid;justify-items:start}
 .picks button{background:none;border:0;padding:.04em 0;color:var(--navy);font:clamp(32px,min(3.9vw,7vh),68px)/1 var(--D);text-transform:uppercase;cursor:pointer;opacity:.3;transition:opacity .25s,color .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .picks button:hover{opacity:.75}
 .picks button.on{opacity:1;color:var(--red);transform:translateX(18px)}
-.show{position:relative;height:min(74vh,760px);max-width:100%;justify-self:end;aspect-ratio:.753;border:2px solid var(--navy);padding:5px;transition:aspect-ratio .6s cubic-bezier(.2,.8,.2,1);user-select:none}
+.show{position:relative;height:min(70vh,760px);max-width:100%;justify-self:end;aspect-ratio:.753;border:2px solid var(--navy);padding:5px;transition:aspect-ratio .6s cubic-bezier(.2,.8,.2,1);user-select:none}
 .show .v{position:relative;width:100%;height:100%;overflow:hidden;background:var(--navy)}
 .show img,.show video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .45s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .show .cur{opacity:1;transform:none}
@@ -417,16 +424,17 @@ body.free .route{transform:translate(-50%,0)}
 .gm .tip{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;font:600 15px var(--T);color:var(--cream);background:rgba(31,58,143,.92);padding:10px}
 
 /* Eid */
-.eid{position:relative;height:300vh;background:#17130f;color:var(--cream)}
-.eid .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 9%;max-width:none}
-.eid .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(23,19,15,.86),rgba(23,19,15,.5) 38%,rgba(23,19,15,0) 62%)}
+.eid{position:relative;height:420vh;background:#17130f;color:var(--cream)}
+.eid .pin{background:#17130f}
+.eid .bg{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;aspect-ratio:1.215;object-fit:cover;object-position:0 40%;-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent);transform-origin:20% 40%}
 .eid canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.eid .tx{position:absolute;left:58vw;top:12vh;z-index:3;max-width:min(560px,86vw)}
-.eid .cnum{font-size:clamp(110px,19vw,320px);line-height:.84;font-variant-numeric:tabular-nums}
-.eid .tx p{font:500 clamp(18px,1.6vw,24px)/1.45 var(--T);margin-top:2.4vh;max-width:21em}
-.eid .swp{display:grid}.eid .swp p{grid-area:1/1;transition:opacity .5s}.eid.end .swp p:first-child{opacity:0}
-.eid .tx .late{transform:translateY(20px);font:italic clamp(24px,2.5vw,38px)/1.2 var(--S);color:var(--yel);opacity:0;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.eid.end .tx p.late{opacity:1;transform:none}
+.eid .hugt{position:absolute;left:calc(121.5vh - 4vw);right:max(4vw,18px);max-width:560px;top:44%;transform:translateY(-50%);font:600 clamp(28px,3.3vw,58px)/1.06 'Fraunces',Georgia,serif;letter-spacing:-.02em;z-index:1}
+.eid .hugt small{display:block;margin-top:22px;font:500 16px/1.45 var(--T);letter-spacing:0;opacity:.8}
+.eid .scrim{position:absolute;inset:0;z-index:3;opacity:0;background:radial-gradient(closest-side at 50% 44%,rgba(40,4,8,.78),rgba(40,4,8,.5) 55%,rgba(40,4,8,0));pointer-events:none}
+.eid .cnt4{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);z-index:4;text-align:center;opacity:0;padding:0 18px}
+.eid .cnt4 .D{font-size:clamp(150px,24vw,400px);line-height:.95;font-variant-numeric:tabular-nums;text-shadow:0 6px 40px rgba(30,4,6,.55)}
+.eid .slip{display:inline-block;background:var(--cream);color:var(--navy);font:500 clamp(16px,1.35vw,20px)/1.4 var(--T);padding:13px 20px;max-width:32em;margin-top:14px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.eid.end .slip{opacity:1;transform:none}
 .roses{background:#17130f;color:var(--cream);padding:6vh max(4vw,16px) 16vh}
 .roses .g{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:.92fr 1fr 1.25fr .9fr;gap:clamp(14px,2vw,28px);align-items:start}
 .roses figure:nth-child(2){margin-top:9vh}.roses figure:nth-child(3){margin-top:3vh}.roses figure:nth-child(4){margin-top:14vh}
@@ -499,18 +507,19 @@ body.free .route{transform:translate(-50%,0)}
 .quote .film figcaption{margin-top:10px;color:var(--cream);font:500 13px var(--T)}
 
 /* paper trail */
-.proof{background:var(--cream);color:var(--navy);padding:9vh max(4vw,16px) 14vh;position:relative;overflow:hidden}
-.proof .wrap{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:5vw;align-items:center}
-.proof h2.P{font-size:clamp(54px,7.4vw,130px);line-height:.96}
-.proof .lede{font:500 clamp(16px,1.3vw,19px)/1.5 var(--T);color:var(--ink);margin:16px 0 4vh;max-width:28em}
-.pile{position:relative;height:min(52vh,560px);touch-action:pan-y;cursor:grab}
+.proof{background:var(--cream);color:var(--navy);padding:0 max(4vw,16px);position:relative;height:480vh}
+.proof .pin{display:grid;align-items:center;padding:4vh 0 76px;overflow:hidden}
+.proof .wrap{width:100%;max-width:1300px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:5vw;align-items:center}
+.proof h2.P{font-size:clamp(50px,min(7.4vw,13vh),120px);line-height:.96}
+.proof .lede{font:500 clamp(16px,1.3vw,19px)/1.5 var(--T);color:var(--ink);margin:12px 0 2.5vh;max-width:28em}
+.pile{position:relative;height:min(47vh,540px);touch-action:pan-y;cursor:grab}
 .pile:active{cursor:grabbing}
 .pile figure{position:absolute;left:50%;top:50%;margin:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 26px rgba(21,21,21,.16);transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .3s;will-change:transform}
 .pile figure.drag{transition:none}
 .pile img{display:block;height:auto;max-width:none;pointer-events:none;user-select:none}
-.pctl{display:flex;gap:22px;align-items:center;justify-content:center;margin-top:18px}
+.pctl{display:flex;gap:22px;align-items:center;justify-content:center;margin-top:1.6vh}
 .ledger{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
-.ledger button{width:100%;display:grid;grid-template-columns:3.2em 1fr;gap:10px;text-align:left;background:none;border:0;border-bottom:1px solid rgba(31,58,143,.22);padding:11px 4px;color:var(--navy);cursor:pointer;font:600 15px/1.3 var(--T);transition:padding .3s,color .2s}
+.ledger button{width:100%;display:grid;grid-template-columns:3.2em 1fr;gap:10px;text-align:left;background:none;border:0;border-bottom:1px solid rgba(31,58,143,.22);padding:min(10px,1.05vh) 4px;color:var(--navy);cursor:pointer;font:600 15px/1.3 var(--T);transition:padding .3s,color .2s}
 .ledger button span{font:400 17px/1.15 var(--D);opacity:.55}
 .ledger button em{display:none;font:500 14px/1.45 var(--T);font-style:normal;color:var(--ink);margin-top:3px}
 .ledger button:hover{padding-left:12px}
@@ -533,64 +542,76 @@ body.free .route{transform:translate(-50%,0)}
 .fin .again{display:inline-flex;gap:28px;margin-top:5vh;flex-wrap:wrap;justify-content:center;align-items:center}
 .fin .again .btn{margin-top:0}
 
-/* 60-second version */
-.tour{position:fixed;inset:0;z-index:80;color:var(--cream);background:var(--navy);display:none;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);transition:background .6s;user-select:none}
-.tour.open{display:grid}
-.tour .ph{position:relative;overflow:hidden;grid-column:2;grid-row:1}
-.tour .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 7s linear both}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-.tour .bign{position:absolute;inset:0;display:grid;place-items:center;font:clamp(140px,24vw,420px)/.8 var(--D);animation:fade .5s both;text-align:center}
-.tour .t{grid-column:1;grid-row:1;align-self:center;padding:0 5vw 0 max(5vw,20px);position:relative;z-index:2}
-.tour h2{font:600 clamp(38px,4.7vw,82px)/1 'Fraunces',Georgia,serif;font-variation-settings:'opsz' 144,'SOFT' 60;letter-spacing:-.025em;text-wrap:balance;animation:tin .7s cubic-bezier(.2,.8,.2,1) both}
-.tour .t p{margin-top:22px;font:500 clamp(17px,1.5vw,22px)/1.45 var(--T);max-width:24em;animation:tin .7s .12s cubic-bezier(.2,.8,.2,1) both}
-@keyframes tin{from{opacity:0;transform:translateY(26px)}}
-.tour .seg{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:5px;z-index:5}
-.tour .seg i{flex:1;height:4px;background:rgba(235,231,220,.32);overflow:hidden}
-.tour .seg i::after{content:"";display:block;height:100%;background:var(--cream);transform:scaleX(var(--p,0));transform-origin:left}
-.tour .ctl{position:absolute;left:max(5vw,20px);bottom:26px;z-index:6;display:flex;gap:24px}
-.tour .ctl button,.tour .x{background:none;border:0;color:inherit;font:600 14px var(--T);cursor:pointer;padding:10px 0;border-bottom:1.5px solid transparent}
-.tour .ctl button:hover{border-color:currentColor}
-.tour .x{position:absolute;right:20px;top:28px;z-index:6;background:var(--navy);padding:10px 16px}
-.tour .hitL,.tour .hitR{position:absolute;top:60px;bottom:80px;width:32%;z-index:4;background:none;border:0;cursor:pointer}
-.tour .hitL{left:0;width:30%}.tour .hitR{right:0;width:70%}
-.tour .big-btn{border:0;cursor:pointer;position:relative;z-index:7}
-
-@media (max-width:1080px){.route{grid-template-columns:190px 1fr}.route li button{font-size:12px;padding:14px 2px}}
+@media (max-width:1080px){.route .wh{width:172px;padding:0 12px}.route li button{font-size:12px;padding:11px 2px 0}.route ol{padding:0 10px}}
 @media (max-width:820px){
   .route{width:calc(100vw - 84px);left:14px;transform:translateY(90px);grid-template-columns:1fr auto;padding-right:16px;cursor:pointer}
-  body.free .route{transform:none}
-  .route ol{position:absolute;inset:0;padding:0;pointer-events:none}.route li{display:none}.route .pl{display:none}
-  .route .n{display:block;font:600 13px var(--T)}
+  body.rt .route{transform:none}
+  .route .wh{width:auto;border:0;padding:0 16px}.route ol{display:none}
+  .route .n{display:block;align-self:center;font:500 13px var(--T);opacity:.75}
   .fab{width:46px;height:46px}
 }
 @media (max-width:760px){
-  .enter2{top:80%}
   .stack{padding:56vw 14px 62vw}
   .stack .pop:nth-of-type(1){top:16vw!important}.stack .pop:nth-of-type(2){top:8vw!important}.stack .pop:nth-of-type(3){bottom:12vw!important}.stack .pop:nth-of-type(4){bottom:18vw!important}
   .stack .pop{width:36vw}
   .bleed img.dn{object-position:17% 50%}
   .abroad .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .eid .tx{left:18px;top:44vh}.eid .bg{object-position:30% 0}.eid .pin::after{background:linear-gradient(0deg,rgba(23,19,15,.8),rgba(23,19,15,.45) 55%,rgba(23,19,15,0) 75%)}
-  .fly .from,.fly .to{top:11vh;transform:none;width:44vw}
+  .eid .bg{width:100%;height:58%;aspect-ratio:auto;object-position:12% 30%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+  .eid .hugt{left:18px;top:auto;bottom:17vh;transform:none}
+  .fly .from,.fly .to{top:10vh;transform:none;width:44vw}
   .fly.back .km{top:9vh;transform:none;bottom:auto}
   .fly .bye{width:52vw;top:auto;bottom:12vh;transform:rotate(3deg)}
   .mpick{top:46px;gap:0;justify-content:space-between;padding:0 10px}.mpick button{padding:8px 4px;font-size:16px}
-  .week .wrap{grid-template-columns:1fr;gap:4vh}
-  .show{height:auto;width:100%;max-width:100%;max-height:74vh;justify-self:center}
-  .picks{display:flex;flex-wrap:wrap;gap:2px 18px}.picks button{font-size:38px}.picks button.on{transform:none}
+  .week .pin{align-items:stretch;padding:26px 0 78px}.week .wrap{display:flex;flex-direction:column;gap:14px}
+  .week h2.P{font-size:34px}.week .lede{display:none}.week .picks{margin-top:12px}
+  .show{height:auto;flex:1;width:100%;max-width:100%;aspect-ratio:auto!important;margin-bottom:44px}
+  .picks{display:flex;flex-wrap:wrap;gap:2px 18px}.picks button{font-size:25px}.picks button.on{transform:none}
   .roses .g{grid-template-columns:1fr 1fr}
   .tally{grid-template-columns:1fr;gap:4vh}
   .home{grid-template-columns:1fr 1fr}.home figure:nth-child(3){grid-column:1/-1}.home figure:nth-child(2){margin-top:5vh}
   .lab,.lab.alt{grid-template-columns:1fr;gap:5vh;margin-top:11vh}.lab.alt .say{order:0}
   .quote{grid-template-columns:1fr;gap:6vh}
-  .proof .wrap{grid-template-columns:1fr}.pile{height:88vw}
+  .proof .wrap{grid-template-columns:1fr;gap:16px}.pile{height:min(74vw,44vh)}.proof .pin{align-items:start;padding-top:44px}.ledger li:not(.on){display:none}.ledger{border:0}.ledger button{border:0;font-size:17px}.ledger .on button{padding-left:0}.proof .lede{font-size:15px;margin-bottom:10px}
   .proof h2.P{max-width:62vw}.medal{left:auto;right:18px;width:74px}.proof .lede{margin-top:34px}
   .stamps{grid-template-columns:repeat(2,1fr)}
-  .tour{grid-template-columns:1fr;grid-template-rows:56% 1fr}
-  .tour .ph{grid-column:1;grid-row:1}.tour .t{grid-column:1;grid-row:2;align-self:start;padding:24px 20px 0}
-  .tour .hitL,.tour .hitR{bottom:44%}
+
 }
 @media (prefers-reduced-motion:reduce){.year .pin{overflow-x:auto}}
+
+/* ---------- type: one serif for display, one sans for everything you press ---------- */
+.D{text-transform:none;font-weight:600;letter-spacing:-.035em;line-height:.95;font-variant-numeric:lining-nums}
+.nm{font-weight:600;font-variation-settings:'opsz' 144,'SOFT' 60;letter-spacing:-.02em}
+.idx a{font:600 clamp(18px,1.75vw,27px)/1.08 var(--D);text-transform:none;letter-spacing:-.02em}
+.marq .row{font:600 clamp(60px,9.5vw,150px)/1.1 var(--D);text-transform:none;letter-spacing:-.03em}
+.marq .row span.o{-webkit-text-stroke:0;color:inherit;opacity:.32}
+.odo{font:600 clamp(130px,23vw,370px)/1 var(--D);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.stack .yr{font:600 clamp(26px,2.4vw,38px) var(--D)}
+.roots h2.P,.serve h2.P{font-size:clamp(92px,17vw,280px)}
+.sky h2.P{font-size:clamp(84px,15.5vw,255px);line-height:.92}
+.goat h2.P,.research h2.P{font-size:clamp(66px,13.5vw,225px)}
+.roots h2.P,.serve h2.P,.goat h2.P,.research h2.P{line-height:1}
+.kis h3{font-weight:600;letter-spacing:-.03em;font-size:clamp(52px,5.6vw,92px);line-height:1}
+.enter,.big-btn,.btn,.play,.ch button,.gm .sc{font-family:var(--T);font-weight:600;letter-spacing:-.005em;text-transform:none}
+.enter{font-size:18px;padding:15px 24px}.enter i{height:1.5px;width:24px}.enter:hover i{width:38px}
+.big-btn{font-size:17px;padding:17px 26px}.btn{font-size:16px}.btn i{height:1.5px}.play{font-size:16px;padding:14px 20px}.ch button{font-size:16px;padding:13px 20px}.gm .sc{font-size:17px}
+.mega{font:600 clamp(30px,5.2vw,84px)/1.1 var(--D);text-transform:none;letter-spacing:-.03em}
+.menu a{font:600 clamp(40px,min(6.5vw,10vh),92px)/1.12 var(--D);text-transform:none;letter-spacing:-.03em}
+.mo>b{font-weight:600;letter-spacing:-.04em;text-transform:none;font-size:calc(50*var(--u))}
+.mpick button{font:600 14px/1 var(--T);text-transform:none}
+.picks button{font:600 clamp(30px,min(3.5vw,6.2vh),58px)/1.16 var(--D);text-transform:none;letter-spacing:-.03em}
+.gm .call{font-weight:600;letter-spacing:-.03em}
+.fly .km small{letter-spacing:0}.proof .lede{max-width:24em}
+.week h2.P{font-size:clamp(34px,3.5vw,60px)}
+.route li button{display:flex;align-items:flex-start}
+.fly .km{font-weight:500;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.eid .cnt4 .D{font-size:clamp(130px,21vw,350px);font-variant-numeric:lining-nums tabular-nums}
+.tally .num{font-size:clamp(60px,7.4vw,120px);line-height:1}
+.ans h4{font:600 clamp(28px,2.7vw,42px)/1.05 var(--D);text-transform:none;letter-spacing:-.025em}
+.cir text{font:600 19px var(--T)}
+.ledger button span{font:500 14px/1.4 var(--T)}
+.pass .hd b{font:600 15px/1 var(--T);text-transform:none}
+.eid .hugt{text-wrap:balance}
+@media (max-width:760px){.picks button{font-size:25px}.menu a{font-size:44px}.medal{top:-34px}}
 </style>
 </head>
 <body class="locked">
@@ -603,13 +624,12 @@ body.free .route{transform:translate(-50%,0)}
   <div class="slot" id="slot"><div class="meW"><img class="me" id="me" src="img/ahmad_cut.webp" alt="Ahmad" fetchpriority="high"></div></div>
   <svg class="bars front" viewBox="0 0 1000 620" aria-hidden="true"><path class="b2" d="M80 372 H820 L768 520 H28 Z"/></svg>
   <button class="enter" id="enter"><i></i>Enter<i></i></button>
-  <button class="enter2" data-tour>Short on time? Watch the 60-second version</button>
 </div>
 
 <svg class="ink-over" id="inkOver" aria-hidden="true"></svg>
 <header class="nav" id="nav">
   <a href="#story" class="hm">Story</a>
-  <button class="hm" data-tour>60-second version</button>
+  <a href="#build" class="hm">Stay curious</a>
   <a href="#top" class="c" aria-label="Back to top"><svg class="mark" viewBox="0 0 40 40"><path d="M13 11h18l-3 7H10z" fill="currentColor"/><path d="M12 22h18l-3 7H9z" fill="currentColor"/></svg></a>
   <span class="r hm">PK <span class="dim">/ US</span></span>
   <button class="r" id="menuBtn">Menu</button>
@@ -621,7 +641,7 @@ body.free .route{transform:translate(-50%,0)}
   <div><a href="#roots">Roots</a><a href="#abroad">Abroad</a><a href="#build">Build</a><a href="#serve">Serve</a><a href="#goat">Code</a><a href="#research">Research</a><a href="#proof">Proof</a></div>
 </nav>
 
-<nav class="route" id="route" aria-label="Where you are in the story"><span class="wh" id="wh">Khyber Pakhtunkhwa</span><ol id="stops"><span class="rl" id="rl"></span><svg class="pl" id="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-1-1-1.700-2.500-1.700H15L9.500 2H7.300l2.500 8.300H5.200L3.300 8H1.700l1 4-1 4h1.600l1.900-2.300h4.600L7.300 22h2.200l5.500-8.300h4.500C21 13.700 22 13 22 12z"/></svg></ol><span class="n" id="rn"></span></nav>
+<nav class="route" id="route" aria-label="Where you are in the story"><span class="wh" id="wh">Khyber Pakhtunkhwa</span><ol id="stops"><span class="rl" id="rl"></span><svg class="pl" id="pl" viewBox="0.550 0 24 24" aria-hidden="true"><path d="M22.5 12c0-.8-1.500-1.300-3-1.300h-4.900L9.200 3.400H7.600l2.800 7.300H5.600L3.900 8.600H2.600l.9 3.400-.9 3.400h1.300l1.700-2.100h4.800l-2.800 7.300h1.600l5.400-7.300h4.900c1.500 0 3-.5 3-1.300z"/></svg></ol><span class="n" id="rn"></span></nav>
 
 <main id="top">
 <!-- FEATURE → NAME -->
@@ -653,7 +673,7 @@ body.free .route{transform:translate(-50%,0)}
     <div class="row r1" id="m1">Music • <span class="o">Sport</span> • Code • <span class="o">Wood</span> • Silver • <span class="o">Steel</span> • Music • <span class="o">Sport</span> • Code •</div>
     <div class="row r2" id="m2"><span class="o">Pakistan</span> ⇄ USA • <span class="o">Pakistan</span> ⇄ USA • <span class="o">Pakistan</span> ⇄ USA •</div>
   </div>
-  <h2 class="D"><span class="ln"><span>The story</span></span></h2>
+  <h2 class="P"><span class="ln"><span>The story</span></span></h2>
 </section>
 
 <section class="circ" id="circ" data-ch="roots" data-wh="Khyber Pakhtunkhwa">
@@ -667,7 +687,7 @@ body.free .route{transform:translate(-50%,0)}
 </section>
 <section class="roots" id="roots" data-ch="roots" data-wh="Khyber Pakhtunkhwa">
   <p class="k">chapter one · Pakistan</p>
-  <h2 class="D"><span class="ln"><span>Roots</span></span></h2>
+  <h2 class="P"><span class="ln"><span>Roots</span></span></h2>
   <p class="lede">Before anything else: a microphone and a stage at school. Then a rubab, a bansuri, an ajrak, and a lapel full of flags.</p>
   <div class="rgrid">
     <figure data-speed="-.08"><div class="fr y zoom" style="aspect-ratio:3/4" data-cap="On stage at school in Pakistan."><img src="img/speech.webp" alt="Ahmad as a child giving a speech on stage" loading="lazy"></div><figcaption>On stage, early</figcaption></figure>
@@ -678,7 +698,7 @@ body.free .route{transform:translate(-50%,0)}
 </section>
 
 
-<section class="fly" id="fly" data-ch="abroad" data-wh="Somewhere over the Arctic"><div class="pin"><canvas></canvas><p class="from">Khyber Pakhtunkhwa, Pakistan</p><p class="to">Winterset, Iowa</p><p class="km D"><span class="kmn">0</span><small>km from home</small></p></div></section>
+<section class="fly" id="fly" data-ch="abroad" data-wh="Somewhere over the Arctic"><div class="pin"><canvas></canvas><p class="from">Khyber<br>Pakhtunkhwa<small>34.2° N, 72.3° E</small></p><p class="to">Winterset,<br>Iowa<small>41.3° N, 94.0° W</small></p><p class="km"><span class="kmn">0</span><small>km from home</small></p></div></section>
 <!-- ABROAD -->
 <section class="abroad" id="abroad" data-ch="abroad" data-wh="Winterset, Iowa">
   <div class="odo" id="odo" aria-label="2024"></div>
@@ -710,20 +730,20 @@ body.free .route{transform:translate(-50%,0)}
 </section>
 
 <section class="year" id="year" data-ch="abroad" data-wh="Winterset, Iowa"><div class="pin"><div class="mpick" id="mpick" role="group" aria-label="Jump to a month"><button data-i="0" aria-label="August 2024">Aug</button><button data-i="1" aria-label="September 2024">Sep</button><button data-i="2" aria-label="October 2024">Oct</button><button data-i="3" aria-label="November 2024">Nov</button><button data-i="4" aria-label="December 2024">Dec</button><button data-i="5" aria-label="January 2025">Jan</button><button data-i="6" aria-label="February 2025">Feb</button><button data-i="7" aria-label="March 2025">Mar</button><button data-i="8" aria-label="April 2025">Apr</button><button data-i="9" aria-label="May 2025">May</button><button data-i="10" aria-label="June 2025">Jun</button></div><div class="track" id="track"><div class="mo yintro" style="--w:112"><h2 class="P">A school year,<br>month by<br>month.</h2><p>Keep scrolling. This part goes sideways.</p></div><div class="mo" data-m="August 2024" style="--w:74"><b aria-hidden="true">Aug</b><figure style="--x:8;--y:32;--h:42;--a:1.33" data-px="0.3"><div class="fr zoom" data-cap="In uniform for marching band"><img src="img/uniform.webp" alt="Ahmad in a grey and orange marching band uniform with a bandmate" loading="lazy"></div><figcaption>In uniform for marching band</figcaption></figure></div><div class="mo" data-m="September 2024" style="--w:112"><b aria-hidden="true">Sep</b><figure style="--x:2;--y:24;--h:54;--a:0.77" data-px="0.1"><div class="fr zoom" data-cap="Up the wall, September 7"><img src="img/climb.webp" alt="Ahmad halfway up a wooden climbing wall" loading="lazy"></div><figcaption>Up the wall, September 7</figcaption></figure><figure style="--x:52;--y:15;--h:32;--a:1.33" data-px="0.5"><div class="fr zoom" data-cap="Front ensemble"><img src="img/band.webp" alt="Marching band front ensemble on the field" loading="lazy"></div><figcaption>Front ensemble</figcaption></figure><figure style="--x:60;--y:57;--h:26;--a:0.92" data-px="-0.2"><div class="fr zoom" data-cap="They put me on the button"><img src="img/button.webp" alt="Marching band button with Ahmad on it" loading="lazy"></div><figcaption>They put me on the button</figcaption></figure></div><div class="mo" data-m="October 2024" style="--w:80"><b aria-hidden="true">Oct</b><figure style="--x:6;--y:28;--h:46;--a:1.33" data-px="0.3"><div class="fr zoom" data-cap="My first Halloween"><img src="img/halloween.webp" alt="Halloween selfie, Ahmad in full clown makeup" loading="lazy"></div><figcaption>My first Halloween</figcaption></figure></div><div class="mo" data-m="November 2024" style="--w:80"><b aria-hidden="true">Nov</b><figure style="--x:6;--y:30;--h:46;--a:1.21" data-px="0.15"><div class="fr zoom" data-cap="First cross-country season, plus an academic award"><img src="img/xc_award.webp" alt="Ahmad holding two academic award certificates with three coaches" loading="lazy"></div><figcaption>First cross-country season, plus an academic award</figcaption></figure></div><div class="mo" data-m="December 2024" style="--w:104"><b aria-hidden="true">Dec</b><figure style="--x:2;--y:20;--h:58;--a:0.753" data-px="0.1"><div class="fr zoom" data-cap="Host family tradition: the baker gets the paddle"><img src="img/gingerbread.webp" alt="Ahmad licking gingerbread dough off a mixer paddle" loading="lazy"></div><figcaption>Host family tradition: the baker gets the paddle</figcaption></figure><figure style="--x:54;--y:30;--h:48;--a:0.753" data-px="0.5"><div class="fr zoom" data-cap="Christmas Day, from my host parents: “Chef Ahmads Kitchen”"><img src="img/chef_trophy.webp" alt="A golden kitchen trophy engraved Chef Ahmads Kitchen" loading="lazy"></div><figcaption>Christmas Day, from my host parents: “Chef Ahmads Kitchen”</figcaption></figure></div><div class="mo" data-m="January 2025" style="--w:62"><b aria-hidden="true">Jan</b><figure style="--x:4;--y:20;--h:60;--a:0.753" data-px="0.2"><div class="fr zoom" data-cap="Still earning that trophy: karahi, January 17"><img src="img/karahi.webp" alt="Ahmad with a pan of chicken karahi" loading="lazy"></div><figcaption>Still earning that trophy: karahi, January 17</figcaption></figure></div><div class="mo" data-m="February 2025" style="--w:138"><b aria-hidden="true">Feb</b><figure style="--x:2;--y:16;--h:36;--a:1.606" data-px="0.1"><div class="fr zoom" data-cap="Student Council. I’m front and center, on the floor"><img src="img/council.webp" alt="The whole Student Council in the school lobby" loading="lazy"></div><figcaption>Student Council. I’m front and center, on the floor</figcaption></figure><figure style="--x:18;--y:60;--h:24;--a:1.328" data-px="-0.25"><div class="fr zoom" data-cap="February 10, around the table"><img src="img/table.webp" alt="Ahmad at a classroom table with four students" loading="lazy"></div><figcaption>February 10, around the table</figcaption></figure><figure style="--x:72;--y:30;--h:40;--a:1.355" data-px="0.4"><div class="fr zoom" data-cap="My exchange-student cluster"><img src="img/cluster.webp" alt="A group of exchange students in a living room" loading="lazy"></div><figcaption>My exchange-student cluster</figcaption></figure></div><div class="mo" data-m="March 2025" style="--w:146"><b aria-hidden="true">Mar</b><figure style="--x:2;--y:16;--h:34;--a:1.778" data-px="0.1"><div class="fr zoom" data-cap="Junior Student of the Month"><img src="img/sotm_poster.webp" alt="Slide naming Muhammad Ahmad junior Student of the Month, March 2025" loading="lazy"></div><figcaption>Junior Student of the Month</figcaption></figure><figure style="--x:14;--y:57;--h:29;--a:0.7" data-px="-0.2"><div class="fr zoom" data-cap="World Link’s Student of the Month, on a wall"><img src="img/wl_poster.webp" alt="World Link poster listing Ahmad’s service work" loading="lazy"></div><figcaption>World Link’s Student of the Month, on a wall</figcaption></figure><figure style="--x:72;--y:24;--h:52;--a:0.937" data-px="0.35"><div class="fr zoom" data-cap="Poetry Out Loud: 6th at the state final, says the yearbook"><img src="img/poetry.webp" alt="Yearbook photo of Ahmad reciting at a microphone" loading="lazy"></div><figcaption>Poetry Out Loud: 6th at the state final, says the yearbook</figcaption></figure></div><div class="mo" data-m="April 2025" style="--w:116"><b aria-hidden="true">Apr</b><figure style="--x:2;--y:18;--h:46;--a:1.364" data-px="0.1"><div class="fr zoom" data-cap="My first prom"><img src="img/prom.webp" alt="Ahmad arm in arm with two friends, all in black" loading="lazy"></div><figcaption>My first prom</figcaption></figure><figure style="--x:70;--y:32;--h:48;--a:0.753" data-px="0.5"><div class="fr zoom" data-cap="Prom night, continued"><img src="img/claws.webp" alt="Ahmad and a friend posing with painted nails like claws" loading="lazy"></div><figcaption>Prom night, continued</figcaption></figure></div><div class="mo" data-m="May 2025" style="--w:222"><b aria-hidden="true">May</b><figure style="--x:2;--y:15;--h:34;--a:1.33" data-px="0.1"><div class="fr zoom" data-cap="With my principal"><img src="img/principal.webp" alt="Ahmad, his principal and a classmate with a certificate" loading="lazy"></div><figcaption>With my principal</figcaption></figure><figure style="--x:54;--y:30;--h:48;--a:0.865" data-px="0.4"><div class="fr zoom" data-cap="May 20. The Christmas tree was still up"><img src="img/teacher.webp" alt="Ahmad with a teacher and a classmate by a whiteboard" loading="lazy"></div><figcaption>May 20. The Christmas tree was still up</figcaption></figure><figure style="--x:104;--y:15;--h:34;--a:1.33" data-px="0.1"><div class="fr zoom" data-cap="Memorial Day"><img src="img/memorial.webp" alt="Ahmad with host family and friends under an American flag" loading="lazy"></div><figcaption>Memorial Day</figcaption></figure><figure style="--x:114;--y:61;--h:23;--a:1.776" data-px="-0.25"><div class="fr zoom" data-cap="May 28, studying hard"><img src="img/pencil.webp" alt="A classmate aiming a pencil at a suspicious Ahmad" loading="lazy"></div><figcaption>May 28, studying hard</figcaption></figure><figure style="--x:160;--y:32;--h:40;--a:1.33" data-px="0.35"><div class="fr zoom" data-cap="My counselors"><img src="img/counselors.webp" alt="Selfie with two school counselors" loading="lazy"></div><figcaption>My counselors</figcaption></figure></div><div class="mo" data-m="June 2025" style="--w:182"><b aria-hidden="true">Jun</b><figure style="--x:2;--y:20;--h:48;--a:1.333" data-px="0.1"><div class="fr zoom" data-cap="Spot me"><img src="img/sand.webp" alt="Ahmad buried up to his neck in beach sand while a friend gives two thumbs up" loading="lazy"></div><figcaption>Spot me</figcaption></figure><figure style="--x:74;--y:22;--h:56;--a:0.75" data-px="0.45"><div class="fr zoom" data-cap="Caught something"><img src="img/fishing.webp" alt="Ahmad on a dock with a fishing rod" loading="lazy"></div><figcaption>Caught something</figcaption></figure><figure style="--x:140;--y:28;--h:44;--a:0.62" data-px="0.2"><div class="fr zoom" data-cap="Thank-you notes, with pins from home"><img src="img/cards.webp" alt="Handwritten thank-you cards with Pakistan flag pins" loading="lazy"></div><figcaption>Thank-you notes, with pins from home</figcaption></figure></div><div class="mo" style="--w:14"></div></div></div></section>
-<section class="week" id="week" data-ch="abroad" data-wh="Winterset, Nov 2024"><div class="wrap">
+<section class="week" id="week" data-ch="abroad" data-wh="Winterset, Nov 2024"><div class="pin"><div class="wrap">
   <div><h2 class="P"><span class="ln"><span>One week to</span></span><span class="ln"><span>explain a country.</span></span></h2>
-  <p class="lede">International Education Week, November 2024. I taught my school about Pakistan, and World Link gave the presentation an honorable mention. Pick one.</p>
+  <p class="lede">International Education Week, November 2024. I taught my school about Pakistan, and World Link gave the presentation an honorable mention.</p>
   <div class="picks" id="picks" role="group" aria-label="What I taught">
-    <button data-a=".753" data-c="Teaching cricket in the gym. The bat is real, the ball is real, your turn is below." class="on">Cricket</button>
-    <button data-a=".686" data-c="Teaching the Attan, the traditional dance, to my classmates.">Attan</button>
+    <button data-a=".686" data-c="Teaching the Attan, the traditional dance, to my classmates." class="on">Attan</button>
+    <button data-a=".753" data-c="Teaching cricket in the gym. Your turn: the button is below.">Cricket</button>
     <button data-a=".753" data-c="Mehndi, drawn by hand on a classmate’s wrist.">Mehndi</button>
     <button data-a="1.3" data-c="Playing the bansuri during a presentation on Pakistan.">Bansuri</button>
     <button data-a="1.3" data-c="One class, one flag.">The flag</button>
     <button data-a="1.3" data-c="My school put an American flute in my hands.">In return</button>
   </div></div>
   <div class="show" id="show"><div class="v">
-    <img class="cur" src="img/cricket.webp" alt="Ahmad in white shalwar kameez holding a cricket bat and ball" loading="lazy">
-    <video id="attan" src="img/attan.mp4" poster="img/attan_poster.jpg" muted loop playsinline preload="none" aria-label="Ahmad teaching the Attan dance to two classmates in the gym"></video>
+    <video class="cur" id="attan" src="img/attan.mp4" poster="img/attan_poster.jpg" muted loop playsinline preload="metadata" aria-label="Ahmad teaching the Attan dance to two classmates in the gym"></video>
+    <img src="img/cricket.webp" alt="Ahmad in white shalwar kameez holding a cricket bat and ball" loading="lazy">
     <img src="img/mehndi.webp" alt="Ahmad drawing mehndi on a classmate’s wrist" loading="lazy">
     <img src="img/bansuri_class.webp" alt="Ahmad playing the bansuri in front of a projected painting" loading="lazy">
     <img src="img/class_flag.webp" alt="A whole class standing behind a table with the Pakistani flag" loading="lazy">
@@ -731,7 +751,7 @@ body.free .route{transform:translate(-50%,0)}
     <div class="gm" id="gm"><span class="sc" id="gsc">0</span><div class="call" id="gcall"></div><i class="ball" id="gball"></i><p class="tip" id="gtip">Tap when the ball reaches the bat</p></div>
     <button class="play" id="gplay">Face one over</button><button class="snd" id="attanSnd" hidden>Sound off</button>
   </div><p class="cp" id="showcp"></p></div>
-</div></section>
+</div></div></section>
 <section class="stack" id="stackA" data-ch="abroad" data-wh="Winterset, spring 2025">
   <div class="yr"><span class="ln"><span>2025</span></span></div>
   <h2 class="P"><span class="ln"><span>#33,</span></span><span class="ln"><span>on the pitch,</span></span><span class="ln"><span>in the pit,</span></span><span class="ln"><span>all in.</span></span></h2>
@@ -742,7 +762,8 @@ body.free .route{transform:translate(-50%,0)}
 </section>
 
 <section class="eid" id="eid" data-ch="abroad" data-wh="Eid, March 2025"><div class="pin"><img class="bg" src="img/eid_hug.webp" alt="A blurred, close photo of a senior hugging Ahmad" loading="lazy"><canvas id="rosec"></canvas>
-  <div class="tx"><p class="cnum D" id="rosen" style="margin:0;max-width:none;font-family:var(--D);font-size:clamp(110px,19vw,320px);line-height:.84">0</p><div class="swp"><p>roses and gifts for Eid, handed out 11,500 km from home.</p><p class="late">A senior at the old age home pulled me into this hug. It’s my favorite photo.</p></div></div></div></section>
+  <p class="hugt">A senior at the old age home pulled me into this hug.<small>Eid, March 2025. It’s my favorite photo.</small></p>
+  <div class="scrim"></div><div class="cnt4"><p class="D" id="rosen">0</p><p class="slip">roses and gifts for Eid. Some of the seniors cried. They hadn’t been given a rose in years.</p></div></div></section>
 <section class="roses" data-ch="abroad" data-wh="Eid, March 2025"><div class="g">
   <figure><div class="fr y zoom" style="aspect-ratio:.753" data-cap="At the old age home, March 30"><img src="img/rose_senior.webp" alt="Ahmad leaning in beside a senior woman in a wheelchair, both holding roses" loading=lazy></div><figcaption>At the old age home, March 30</figcaption></figure>
   <figure><div class="fr y zoom" style="aspect-ratio:.84" data-cap="He held it up for the camera"><img src="img/rose_table.webp" alt="An older man at a table holding up a rose beside Ahmad" loading=lazy></div><figcaption>He held it up for the camera</figcaption></figure>
@@ -750,7 +771,7 @@ body.free .route{transform:translate(-50%,0)}
   <figure><div class="fr y zoom" style="aspect-ratio:.856" data-cap="Eid day at the police station"><img src="img/rose_police.webp" alt="Ahmad in Eid clothes shaking hands with a police officer" loading=lazy></div><figcaption>Eid day at the police station</figcaption></figure>
 </div></section>
 <section class="sky" id="sky" data-ch="abroad" data-wh="Chicago and D.C.">
-  <h2 class="D"><span class="ln"><span>Sky</span></span><span class="ln"><span>lines</span></span></h2>
+  <h2 class="P"><span class="ln"><span>Sky</span></span><span class="ln"><span>lines</span></span></h2>
   <div class="spaced" aria-label="Chicago and Washington, D.C."><span>C</span><span>H</span><span>I</span><span>C</span><span>A</span><span>G</span><span>O</span><span>·</span><span>W</span><span>A</span><span>S</span><span>H</span><span>I</span><span>N</span><span>G</span><span>T</span><span>O</span><span>N</span></div>
   <p class="p">Chicago in the wind. Holding up the Washington Monument with two hands.</p>
   <div class="trio">
@@ -796,8 +817,8 @@ body.free .route{transform:translate(-50%,0)}
 <!-- SERVE -->
 <section class="serve" id="serve" data-ch="serve" data-wh="Pakistan, 2025">
   <p class="k">back home · 2025</p>
-  <h2 class="D"><span class="ln"><span>Serve</span></span></h2>
-  <p class="lede">Service across two countries: free tutoring, flood relief, fundraising for clean water, and code that reaches people with no internet.</p>
+  <h2 class="P"><span class="ln"><span>Serve</span></span></h2>
+  <p class="lede">Service across two countries: free tutoring, flood relief, fundraising, and code that reaches people with no internet.</p>
   <div class="kis rv2">
     <div class="sms"><div class="top"><span>KISSAN</span><span>06:00</span></div><div class="log" id="smslog" aria-live="polite"></div><div class="keys" id="smskeys"><button data-k="MAUSAM">MAUSAM</button><button data-k="STOP">STOP</button><button data-k="START">START</button></div></div>
     <div class="kis-txt">
@@ -814,9 +835,9 @@ body.free .route{transform:translate(-50%,0)}
     <figure><div class="fr zoom" style="aspect-ratio:.75" data-cap="Breast cancer awareness bake sale. The money went to a cancer hospital"><img src="img/pink_sale.webp" alt="Ahmad and two friends behind a pink table of baked goods" loading=lazy></div><figcaption>Breast cancer awareness bake sale. The money went to a cancer hospital</figcaption></figure>
   </div>
   <div class="tally">
-    <div><p class="num D"><span class="cnt" data-to="400">400</span>+</p><p>hours of service, from Winterset to Mardan to the flood relief camps.</p></div>
+    <div><p class="num D"><span class="cnt" data-to="800">800</span>+</p><p>hours of service, from Winterset to Mardan to the flood relief camps.</p></div>
     <div><p class="num D"><span class="cnt" data-to="220">220</span>+</p><p>students tutored for free, with a group of 7 tutors I founded.</p></div>
-    <div><p class="num D">Chai</p><p>and cookies, sold at school in Iowa to help build wells in Africa.</p></div>
+    <div><p class="num D">Chai</p><p>and cookies, sold at school in Iowa. About $320 raised, all for charity.</p></div>
   </div>
 </section>
 
@@ -825,7 +846,7 @@ body.free .route{transform:translate(-50%,0)}
 <!-- CODE -->
 <section class="goat" id="goat" data-ch="goat" data-wh="Pakistan, 2026">
   <p class="k">code · goatprep.me</p>
-  <h2 class="D"><span class="ln"><span>GoatPrep</span></span></h2>
+  <h2 class="P"><span class="ln"><span>GoatPrep</span></span></h2>
   <p class="lede">A Digital SAT practice app I designed and built. Practice tests, word study and a daily set. Free and open source, for every student.</p>
   <a class="browser" id="browser" href="https://goatprep.me" target="_blank" rel="noopener" aria-label="Open goatprep.me">
     <span class="bbar"><i></i><i></i><i></i><span class="url">goatprep.me</span></span>
@@ -838,7 +859,7 @@ body.free .route{transform:translate(-50%,0)}
 <!-- RESEARCH -->
 <section class="research" id="research" data-ch="research" data-wh="Pakistan, right now">
   <div class="hd"><p class="k">two questions I couldn’t leave alone</p>
-  <h2 class="D"><span class="ln"><span>Research</span></span></h2></div>
+  <h2 class="P"><span class="ln"><span>Research</span></span></h2></div>
   <article class="lab">
     <div class="say">
       <h3 class="P">Same message. One word changed.</h3>
@@ -876,11 +897,11 @@ body.free .route{transform:translate(-50%,0)}
 </section>
 
 <section class="proof" id="proof" data-ch="proof" data-wh="14 papers, 1 medal">
-  <img class="medal" id="medal" src="img/medal.webp" alt="Bronze Iowa All-State Festival medal on a green ribbon" title="All-State, Original Oratory. Give it a push" draggable="false">
-  <div class="wrap"><div><h2 class="P"><span class="ln"><span>On paper.</span></span></h2><p class="lede">The certificates, all of them. Flick through the pile or pick one from the list. The medal is Iowa All-State, for an original speech on women’s rights in Pakistan.</p>
+  <div class="pin"><img class="medal" id="medal" src="img/medal.webp" alt="Bronze Iowa All-State Festival medal on a green ribbon" title="All-State, Original Oratory. Give it a push" draggable="false">
+  <div class="wrap"><div><h2 class="P"><span class="ln"><span>On paper.</span></span></h2><p class="lede">The certificates, all of them. Keep scrolling and they turn themselves. The medal is Iowa All-State, for an original speech on women’s rights in Pakistan.</p>
   <div class="pile" id="pile"><figure data-i="0"><img src="img/c_sotm_yes.webp" width="1300" height="985" alt="Certificate: YES Student of the Month, March" loading="lazy" draggable="false"></figure><figure data-i="1"><img src="img/c_hours.webp" width="1300" height="989" alt="Certificate: More than 100 hours of service" loading="lazy" draggable="false"></figure><figure data-i="2"><img src="img/c_yes.webp" width="1300" height="982" alt="Certificate: Completed the YES exchange year" loading="lazy" draggable="false"></figure><figure data-i="3"><img src="img/c_iew.webp" width="987" height="1300" alt="Certificate: Honorable mention, cultural presentation" loading="lazy" draggable="false"></figure><figure data-i="4"><img src="img/c_pal.webp" width="1300" height="961" alt="Certificate: Public Achievement Leadership Program" loading="lazy" draggable="false"></figure><figure data-i="5"><img src="img/c_sotm_whs.webp" width="1300" height="1016" alt="Certificate: Junior Student of the Month, March" loading="lazy" draggable="false"></figure><figure data-i="6"><img src="img/c_xc.webp" width="1300" height="989" alt="Certificate: Distinguished Academic Achievement, cross country" loading="lazy" draggable="false"></figure><figure data-i="7"><img src="img/c_soccer_acad.webp" width="1300" height="993" alt="Certificate: Distinguished Academic Achievement, soccer" loading="lazy" draggable="false"></figure><figure data-i="8"><img src="img/c_pol.webp" width="1300" height="304" alt="Certificate: Poetry Out Loud, state finalist" loading="lazy" draggable="false"></figure><figure data-i="9"><img src="img/c_bles_win.webp" width="1300" height="940" alt="Certificate: Brand Brilliance Award, with Eishal and Maha" loading="lazy" draggable="false"></figure><figure data-i="10"><img src="img/c_pink.webp" width="1300" height="919" alt="Certificate: Breast cancer seminar and bake sale" loading="lazy" draggable="false"></figure><figure data-i="11"><img src="img/c_space.webp" width="1300" height="909" alt="Certificate: World Space Week" loading="lazy" draggable="false"></figure><figure data-i="12"><img src="img/c_info.webp" width="1300" height="896" alt="Certificate: Infographic Challenge" loading="lazy" draggable="false"></figure><figure data-i="13"><img src="img/c_bles.webp" width="1300" height="930" alt="Certificate: BLES Chapter III" loading="lazy" draggable="false"></figure></div>
   <div class="pctl"><button class="lnk" id="pprev">Previous</button><button class="lnk" id="popen">Look closer</button><button class="lnk" id="pnext">Next</button></div></div>
-  <ol class="ledger" id="ledger"><li><button data-i="0"><span>2025</span><div>YES Student of the Month, March<em>U.S. Department of State, Kennedy-Lugar YES program</em></div></button></li><li><button data-i="1"><span>2025</span><div>More than 100 hours of service<em>U.S. Department of State, for volunteering in the United States</em></div></button></li><li><button data-i="2"><span>2025</span><div>Completed the YES exchange year<em>U.S. Department of State</em></div></button></li><li><button data-i="3"><span>2024</span><div>Honorable mention, cultural presentation<em>World Link, International Education Week competition</em></div></button></li><li><button data-i="4"><span>2025</span><div>Public Achievement Leadership Program<em>World Link</em></div></button></li><li><button data-i="5"><span>2025</span><div>Junior Student of the Month, March<em>Winterset High School</em></div></button></li><li><button data-i="6"><span>2024</span><div>Distinguished Academic Achievement, cross country<em>Iowa High School Athletic Association</em></div></button></li><li><button data-i="7"><span>2025</span><div>Distinguished Academic Achievement, soccer<em>Iowa High School Athletic Association</em></div></button></li><li><button data-i="8"><span>2025</span><div>Poetry Out Loud, state finalist<em>From the program. I recited Teasdale, Siken and Dickinson</em></div></button></li><li><button data-i="9"><span></span><div>Brand Brilliance Award, with Eishal and Maha<em>Most creative advertisement, BLES Chapter III</em></div></button></li><li><button data-i="10"><span>2025</span><div>Breast cancer seminar and bake sale<em>Beaconhouse College Programme, for organizing and support</em></div></button></li><li><button data-i="11"><span>2025</span><div>World Space Week<em>Institute of Space Technology, Pakistan</em></div></button></li><li><button data-i="12"><span>2026</span><div>Infographic Challenge<em>Beaconhouse College Programme</em></div></button></li><li><button data-i="13"><span></span><div>BLES Chapter III<em>Participation</em></div></button></li></ol></div>
+  <ol class="ledger" id="ledger"><li><button data-i="0"><span>2025</span><div>YES Student of the Month, March<em>U.S. Department of State, Kennedy-Lugar YES program</em></div></button></li><li><button data-i="1"><span>2025</span><div>More than 100 hours of service<em>U.S. Department of State, for volunteering in the United States</em></div></button></li><li><button data-i="2"><span>2025</span><div>Completed the YES exchange year<em>U.S. Department of State</em></div></button></li><li><button data-i="3"><span>2024</span><div>Honorable mention, cultural presentation<em>World Link, International Education Week competition</em></div></button></li><li><button data-i="4"><span>2025</span><div>Public Achievement Leadership Program<em>World Link</em></div></button></li><li><button data-i="5"><span>2025</span><div>Junior Student of the Month, March<em>Winterset High School</em></div></button></li><li><button data-i="6"><span>2024</span><div>Distinguished Academic Achievement, cross country<em>Iowa High School Athletic Association</em></div></button></li><li><button data-i="7"><span>2025</span><div>Distinguished Academic Achievement, soccer<em>Iowa High School Athletic Association</em></div></button></li><li><button data-i="8"><span>2025</span><div>Poetry Out Loud, state finalist<em>From the program. I recited Teasdale, Siken and Dickinson</em></div></button></li><li><button data-i="9"><span></span><div>Brand Brilliance Award, with Eishal and Maha<em>Most creative advertisement, BLES Chapter III</em></div></button></li><li><button data-i="10"><span>2025</span><div>Breast cancer seminar and bake sale<em>Beaconhouse College Programme, for organizing and support</em></div></button></li><li><button data-i="11"><span>2025</span><div>World Space Week<em>Institute of Space Technology, Pakistan</em></div></button></li><li><button data-i="12"><span>2026</span><div>Infographic Challenge<em>Beaconhouse College Programme</em></div></button></li><li><button data-i="13"><span></span><div>BLES Chapter III<em>Participation</em></div></button></li></ol></div></div>
 </section>
 
 <section class="fin" id="fin" data-ch="fin" data-wh="Next stop: yours">
@@ -893,7 +914,6 @@ body.free .route{transform:translate(-50%,0)}
 <footer><span>Ahmad · Portfolio</span><span>Intended major: Computer Science</span><span>All photos © Ahmad</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button id="lbX">Close ✕</button><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></div>
-<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="The 60-second version"><div class="seg" id="tseg"></div><div class="t" id="tt"></div><div class="ph" id="tph"></div><button class="hitL" id="tL" aria-label="Previous"></button><button class="hitR" id="tR" aria-label="Next"></button><button class="x" id="tX">Close</button><div class="ctl"><button id="tP">Pause</button></div></div>
 
 <script>
 {
@@ -906,7 +926,7 @@ const thru=el=>{const r=el.getBoundingClientRect();return cl((vh-r.top)/(vh+r.he
 const seed=n=>{let s=n;return()=>(s=s*16807%2147483647)/2147483647};
 
 /* ---------- gate ---------- */
-const gate=$('#gate'),tour=$('#tour');
+const gate=$('#gate');let flight=false;const nudge=()=>{const b=$('#enter');if(!RM&&!b.getAnimations().some(a=>a.id==='n'))b.animate([{scale:1},{scale:1.14},{scale:1}],{duration:520,easing:'ease-in-out',id:'n'})};
 const bars=$$('.gate .bars'), me=$('#me');
 addEventListener('pointermove',e=>{if(!gate.isConnected||RM)return;const x=e.clientX/vw-.5,y=e.clientY/vh-.5;bars.forEach((b,i)=>b.style.translate=`${-x*(36+i*22)}px ${-y*(24+i*12)}px`);me.style.transform=`translate(${x*18}px,${y*10}px)`});
 let entered=false;
@@ -927,13 +947,13 @@ function enter(){
     }
     if(e<up+down)requestAnimationFrame(f);else inkOver.remove()})(t0);
 }
-$('#enter').onclick=enter;
+$('#enter').onclick=()=>{primeAttan();enter()};
 const slot=$('#slot'),fbar=$('.gate .bars.front');
 function slotClip(){if(!gate.isConnected)return;const r=fbar.getBoundingClientRect(),ty=parseFloat((fbar.style.translate||'0 0').split(' ')[1])||0,y=r.top-ty+r.height*(446/620);slot.style.clipPath=`inset(0 0 ${Math.max(0,innerHeight-y).toFixed(1)}px 0)`}
 slotClip();addEventListener('resize',slotClip);
-addEventListener('wheel',e=>{if(!entered&&e.deltaY>0&&!tour.classList.contains('open'))enter()},{passive:true});
-addEventListener('keydown',e=>{if(!entered&&!tour.classList.contains('open')&&e.target.tagName!=='BUTTON'&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))enter()});
-let ty0=0;addEventListener('touchstart',e=>ty0=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(!entered&&ty0-e.touches[0].clientY>30&&!tour.classList.contains('open'))enter()},{passive:true});
+addEventListener('wheel',e=>{if(!entered&&e.deltaY>0)nudge()},{passive:true});
+addEventListener('keydown',e=>{if(!entered&&e.target.tagName!=='BUTTON'&&['Enter',' ','ArrowDown','PageDown'].includes(e.key))enter()});
+let ty0=0;addEventListener('touchstart',e=>ty0=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(!entered&&ty0-e.touches[0].clientY>30)nudge()},{passive:true});
 
 /* ---------- clouds ---------- */
 function drawCloudsUnused(){const r=seed(11),W=1600,H=600;let c='';for(let i=0;i<46;i++){const x=r()*W,y=140+r()*460,rad=70+r()*150;c+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad.toFixed(0)}"/>`}c+=`<rect x="0" y="320" width="${W}" height="${H}" fill="#f4f1ea"/>`;const s=$('#cloudSvg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=c}
@@ -941,9 +961,9 @@ function drawCloudsUnused(){const r=seed(11),W=1600,H=600;let c='';for(let i=0;i
 /* ---------- metrics for the name ---------- */
 let M={ah:1.02,mad:1.6,base:1.17,cap:.73};
 function metrics(){
-  const c=document.createElement('canvas').getContext('2d');c.font='100px Anton';
-  const ah=c.measureText('AH').width/100, mad=c.measureText('MAD').width/100, cap=(c.measureText('H').actualBoundingBoxAscent||73)/100;
-  const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;font:100px Anton;line-height:normal;white-space:nowrap';s.innerHTML='H<i style="display:inline-block;width:1px;height:0;vertical-align:baseline"></i>';document.body.append(s);
+  const c=document.createElement('canvas').getContext('2d');c.font='600 100px Fraunces';const mw=t=>{const e=document.createElement('span');e.className='nm';e.style.cssText='visibility:hidden;font-size:100px';e.textContent=t;document.body.append(e);const w=e.getBoundingClientRect().width/100;e.remove();return w};
+  const ah=mw('AH'),mad=mw('MAD'), cap=(c.measureText('H').actualBoundingBoxAscent||73)/100;
+  const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;font:600 100px Fraunces;line-height:normal;white-space:nowrap';s.innerHTML='H<i style="display:inline-block;width:1px;height:0;vertical-align:baseline"></i>';document.body.append(s);
   const base=s.querySelector('i').offsetTop/100; s.remove();
   if(ah>.3)M={ah,mad,base:base||1.17,cap};
 }
@@ -965,7 +985,7 @@ function featFrame(){
   frameEl.style.transform=`translate(${cx-w/2}px,${cy-h/2-ex*vh*.08}px) scale(${sc})`;
   frameEl.style.opacity=cl(c*4);
   const g=mob?vh*.012:vw*.018;
-  const fs=mob?Math.min(vw*.3,(vh-Hc)/2*.5/M.cap):Math.min(vh*.42/M.cap*.62,((vw-Wc)/2-g-vw*.035)/M.mad);
+  const fs=mob?Math.min(vw*.3,(vh-Hc)/2*.5/M.cap):Math.min(vh*.42/M.cap*.62,((vw-Wc)/2-g-vw*.075)/M.mad);
   L.style.fontSize=R.style.fontSize=fs+'px';
   const k=fs, slide=(1-c)*vw*.55+ex*vw*.25, sw=w*sc;
   if(!mob){
@@ -1012,7 +1032,7 @@ function bleedFrame(){bleeds.forEach(b=>{const p=RM?1:prog(b),im=$('.im',b),img=
 /* ---------- nav colour + progress ---------- */
 const darks=[$('#roots'),abroad,$('#build'),$('#quote'),$('#research'),$('#fly'),$('#back'),$('#eid'),$('.roses'),...bleeds];
 const rootsEl=$('#roots');let free=false;
-function navFrame(){if(!free&&rootsEl.getBoundingClientRect().top<vh*.6){free=true;document.body.classList.add('free')}const y=24;let inv=false;darks.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)inv=true});
+function navFrame(){document.body.classList.toggle('rt',flight||rootsEl.getBoundingClientRect().top<vh*.6);if(!free&&rootsEl.getBoundingClientRect().top<vh*.6){free=true;document.body.classList.add('free')}const y=24;let inv=false;darks.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)inv=true});
   const cr=circ.getBoundingClientRect();if(cr.top<y&&cr.bottom>y&&prog(circ)>.5)inv=true;
   nav.classList.toggle('inv',inv);$('#prog').style.transform=`scaleX(${scrollY/((document.documentElement.scrollHeight-vh)||1)})`}
 
@@ -1036,7 +1056,7 @@ addEventListener('resize',layout);document.fonts?.ready.then(layout);addEventLis
 /* ---------- menu, top ---------- */
 const menu=$('#menu'),setM=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o)};
 $('#menuBtn').onclick=()=>setM(true);$('#menuX').onclick=()=>setM(false);$$('a',menu).forEach(a=>a.onclick=()=>setM(false));
-const toTop=()=>goTo(0);$('#fab').onclick=toTop;$('#toTop').onclick=toTop;
+const toTop=()=>{planeHome();goTo(0)};$('#fab').onclick=toTop;$('#toTop').onclick=toTop;
 
 /* ---------- lightbox ---------- */
 const lb=$('#lb'),li=$('#lbImg');
@@ -1058,7 +1078,7 @@ function sStep(t){
 }
 function sKick(){if(!sRun){sRun=true;sLast=0;requestAnimationFrame(sStep)}}
 addEventListener('wheel',e=>{
-  if(!SS||!entered||document.body.classList.contains('locked')||e.ctrlKey||menu.classList.contains('open')||lb.classList.contains('open')||tour.classList.contains('open'))return;
+  if(!SS||!entered||document.body.classList.contains('locked')||e.ctrlKey||menu.classList.contains('open')||lb.classList.contains('open')||flight)return;
   e.preventDefault();
   const d=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?vh:1);
   if(!sRun){sC=sT=scrollY}
@@ -1091,21 +1111,45 @@ CH.forEach(([id,n])=>{const l=document.createElement('li'),b=document.createElem
 const lis=$$('li',stops),secs=$$('[data-ch]');
 const jump=id=>{const t=$('#'+id);goTo(t.getBoundingClientRect().top+scrollY)};
 $('#route').addEventListener('click',()=>{if(vw<=820)setM(true)});
-const got=new Set();let curCh='',yearWh='';
+const got=new Set();let curCh='',yearWh='',curI=-1,plT=0;
+const cxOf=l=>l.offsetLeft+l.offsetWidth/2;
+function park(i,now){if(vw<=820||!lis[i].offsetWidth)return;const a=cxOf(lis[0]),b=cxOf(lis[lis.length-1]),x=cxOf(lis[i]);stops.style.setProperty('--a',a+'px');stops.style.setProperty('--b',(b-a)+'px');
+  if(now){pl.style.transition=rl.style.transition='none'}else if(curI>-1&&i<curI){pl.classList.add('bk');clearTimeout(plT);plT=setTimeout(()=>pl.classList.remove('bk'),1050)}
+  pl.style.transform=`translateX(${x}px)`;rl.style.transform=`scaleX(${(x-a)/((b-a)||1)})`;if(now){void pl.getBoundingClientRect();pl.style.transition=rl.style.transition=''}curI=i}
+addEventListener('resize',()=>curI>-1&&park(curI,true));document.fonts?.ready.then(()=>curI>-1&&park(curI,true));
 function routeFrame(){
   const mid=vh*.5;let s=null;for(const e of secs){const r=e.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){s=e;break}}
-  if(!s)return;
+  if(!s){if(scrollY<vh&&curI>0&&!flight){curCh='';park(0)}return}
   const id=s.dataset.ch,i=CH.findIndex(c=>c[0]===id),w=s.id==='year'&&yearWh?'Winterset, '+yearWh:s.id==='fly'?(prog(s)<.2?'Khyber Pakhtunkhwa':prog(s)>.8?'Winterset, Iowa':s.dataset.wh):s.dataset.wh;
   if(wh.textContent!==w)wh.textContent=w;
-  const fresh=!sAuto&&!got.has(id);if(fresh)got.add(id);if(id!==curCh||fresh){curCh=id;lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('done',got.has(CH[k][0]))});rn.textContent=`${i+1} / ${CH.length}`}
-  /* plane position: inside a chapter it creeps towards the next stop */
-  const mine=secs.filter(e=>e.dataset.ch===id),a=mine[0].getBoundingClientRect().top,b=mine[mine.length-1].getBoundingClientRect().bottom,q=cl((mid-a)/((b-a)||1));
-  if(vw>820){const c=l=>l.offsetLeft+l.offsetWidth/2,x0=c(lis[i]),x1=lis[i+1]?c(lis[i+1]):x0,x=lerp(x0,x1,q*.8);pl.style.transform=`translate(${x}px,-9px)`;rl.style.transform=`scaleX(${x/stops.offsetWidth})`}
+  const fresh=!sAuto&&!got.has(id);if(fresh)got.add(id);
+  if(id!==curCh||fresh){curCh=id;lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('done',got.has(CH[k][0]))});rn.textContent=`${i+1} / ${CH.length}`}
+  if(i!==curI&&!flight)park(i,curI<0);
+}
+
+/* ---------- back to top: the plane leaves the bar, flies around the screen, lands at the start ---------- */
+const PLP=new Path2D('M22.5 12c0-.8-1.500-1.300-3-1.300h-4.900L9.200 3.400H7.600l2.800 7.300H5.600L3.900 8.600H2.600l.9 3.400-.9 3.400h1.300l1.700-2.100h4.800l-2.800 7.300h1.600l5.400-7.300h4.900c1.500 0 3-.5 3-1.300z');
+function planeHome(){
+  if(RM||flight||scrollY<vh*.6)return;flight=true;const bar=$('#route');bar.classList.add('away');
+  const c=document.createElement('canvas');c.id='sky2';document.body.append(c);
+  const wide=vw>820&&lis[0].offsetWidth,pt=()=>{if(!wide){const b=wh.getBoundingClientRect();return[b.left+10,b.top+b.height/2]}const b=stops.getBoundingClientRect();return[b.left+cxOf(lis[0]),b.top+34]};
+  const S=wide?(q=>[q.left+q.width/2,q.top+q.height/2])(pl.getBoundingClientRect()):pt(),E=pt(),P=(x,y)=>[x*vw,y*vh];
+  const R1=Math.min(vw,vh)*.17,R2=R1*.62,ring=(x,y,r,a0,a1,n)=>Array.from({length:n},(_,i)=>{const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180;return[x*vw+Math.cos(a)*r,y*vh+Math.sin(a)*r]});
+  const W=[S,P(.8,.72),P(.92,.42),...ring(.74,.33,R1,-20,-380,9),P(.52,.2),P(.33,.3),...ring(.24,.42,R2,-60,300,8),P(.12,.3),P(.07,.55),[E[0]-vw*.05,E[1]-vh*.2],[E[0]-34,E[1]-5],E];
+  let d=`M${W[0]}`;for(let i=0;i<W.length-1;i++){const a=W[Math.max(0,i-1)],b=W[i],e=W[i+1],f=W[Math.min(W.length-1,i+2)];d+=`C${b[0]+(e[0]-a[0])/6} ${b[1]+(e[1]-a[1])/6} ${e[0]-(f[0]-b[0])/6} ${e[1]-(f[1]-b[1])/6} ${e[0]} ${e[1]}`}
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const len=p.getTotalLength(),N=420,Q=Array.from({length:N+1},(_,i)=>{const q=p.getPointAtLength(len*i/N);return[q.x,q.y]}),at=t=>{const f=cl(t)*N,i=Math.min(N-1,Math.floor(f)),k=f-i;return[lerp(Q[i][0],Q[i+1][0],k),lerp(Q[i][1],Q[i+1][1],k)]};
+  const dur=4300,t0=performance.now();
+  (function f(now){const k=cl((now-t0)/dur),t=k<.5?1.8*k*k+k*.1:1-(1.8*(1-k)*(1-k)+(1-k)*.1),[x]=fit(c),q=at(t),n=at(t+.004),m=at(t-.004),an=t>.985?0:Math.atan2(n[1]-m[1],n[0]-m[0]),lift=Math.sin(Math.PI*cl(t)),s=lerp(20,54,Math.pow(lift,.6))/24;
+    const tail=.2;x.lineCap='round';for(let j=0;j<46;j+=2){const u=t-tail*(j+1.2)/46;if(u<=0)continue;const a=at(u),b=at(u+tail/46*.75);x.globalAlpha=(1-j/46)*lift;x.strokeStyle='#14204d';x.lineWidth=5;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();x.strokeStyle='#ebe7dc';x.lineWidth=2.4;x.stroke()}x.globalAlpha=1;
+    x.save();x.translate(...q);x.rotate(an);x.scale(s,s);x.translate(-12.55,-12);x.shadowColor='rgba(12,18,45,.35)';x.shadowBlur=14*lift;x.shadowOffsetY=16*lift;x.lineJoin='round';x.lineWidth=2.6;x.strokeStyle='#14204d';x.stroke(PLP);x.shadowColor='transparent';x.fillStyle='#e4f43c';x.fill(PLP);x.restore();
+    if(k<1)return requestAnimationFrame(f);
+    c.remove();park(0,true);bar.classList.remove('away');curCh='';setTimeout(()=>{flight=false;frame()},650)})(t0);
 }
 
 /* ---------- the flight: a globe that rolls under the plane ---------- */
-const LAND=(()=>{const st=2.4,out=[];'2e|r,2,1q|s,2,1u|u,3,1w|v,2,1x,1,2|x,3,1s,1,9|y,4,24|z,6,1t,2,9,1|11,5,1v,3,8,1,1|12,7,o,3,v,3,4,6,9|13,8,o,5,u,e,9|14,9,n,6,v,e,9|15,9,o,6,v,e,a|16,a,m,9,3,1,p,f,a|17,c,l,8,3,2,q,e,b|18,c,k,a,3,2,s,a,d|17,e,k,b,2,2,u,6,1,2,d|16,f,l,b,3,1,w,3,2,1,e|16,h,l,b,11,1,i|16,i,k,b,y,1,9,1,c|16,j,j,b,s,3,a,4,d|16,i,k,c,q,2,5,1,6,4,e|16,f,m,e,p,1,2,3,1,1,6,2,g|16,c,p,e,o,2,2,3,1,1,o|17,b,q,f,l,1,1,1,3,3,p|17,a,i,2,1,1,2,i,j,1,2,1,4,2,p|17,8,j,q,c,1,7,1,9,1,m|13,1,3,6,k,q,b,1,15|13,1,r,p,d,2,7,1,1,3,s|10,3,r,r,a,2,7,5,4,1,n|w,5,s,m,2,5,7,4,5,5,5,1,m|u,3,2,2,5,2,l,l,1,7,6,4,4,4,t|t,3,7,1,n,l,1,8,4,7,2,7,q|s,4,v,j,1,6,1,1,4,j,n|p,1,1,4,6,2,n,i,1,5,3,n,m|o,7,5,1,p,1c,l|n,d,p,9,2,2,1,1,1,v,k|m,e,o,7,8,u,3,2,f|k,g,p,4,8,t,1,2,2,1,d|j,g,l,3,7,1,1,7,1,l,3,1,3,1,c|i,g,k,3,4,1,1,9,2,o,f|h,h,i,5,1,1,1,4,3,2,2,p,2,1,a|h,i,i,9,2,3,1,p,c|g,g,2,2,d,14,b|f,h,f,12,a|d,c,1,6,b,3,1,y,9|c,b,2,4,d,1,5,r,5,1,4|5,2,4,9,3,4,c,1,3,1,2,q,3,2,3|4,3,1,a,4,1,g,3,2,q,2,2,1|3,e,8,2,9,2,1,u|0,2,1,e,1,2,3,2,3,2,4,t|0,1,2,d,2,1,2,3,8,4,1,l|3,3,1,2,1,2,3,2,2,4,6,2,5,e,1,1|7,3,2,2,2,4,a,1,1,8,1,2,3|a,2,2,4,c,3,7|6,1,1,2,1,5,b,1,6|7,6,2,1,c|6,4,b'.split('|').forEach((row,j)=>{const la=(-55+j*st)*Math.PI/180,rl=row.split(',').map(v=>parseInt(v,36)),n=rl.reduce((a,b)=>a+b,0);let i=0,on=0;rl.forEach(k=>{if(on)for(let m=0;m<k;m++){const lo=(-180+360*(i+m)/n)*Math.PI/180;out.push([Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)])}i+=k;on^=1})});return out})();
+const LAND=(()=>{const st=1.75,out=[];'37|10,2,2a|11,2,2e|12,3,2h|14,3,2k|16,3,2n|17,3,2l,2,3|19,3,2p,2,2|1a,3,2i,1,a,1,2|1b,5,2v,1,1|1c,7,2j,1,c,2|1e,7,2i,5,b,1,1|1f,7,2j,7,d|1g,9,y,5,16,4,5,8,d|1h,a,y,5,16,i,d|1i,b,x,7,16,j,d|1k,b,w,9,15,k,d|1k,c,w,9,16,k,d|1l,d,w,a,5,2,y,k,e|1m,f,u,b,4,3,z,j,f|1n,g,t,b,5,2,10,i,8,1,7|1o,g,s,d,4,3,13,e,h|1o,h,s,e,3,3,14,d,h,1|1n,j,s,g,3,2,15,7,2,2,j|1m,l,s,g,4,1,19,3,3,1,k|1m,m,t,f,4,1,1a,2,3,1,k|1m,n,s,f,26|1m,o,r,f,18,1,1,1,a,2,2,1,h|1l,q,r,f,12,3,f,5,5,1,c|1l,q,r,f,11,1,8,1,9,5,2,2,f|1l,o,s,h,z,2,5,1,2,2,6,6,k|1l,l,v,i,y,2,3,4,2,1,6,1,2,1,n|1m,h,y,j,w,3,3,5,z|1m,h,y,k,v,3,3,5,z|1n,f,y,m,s,2,1,1,6,2,z|1n,e,p,5,3,p,q,1,2,2,7,2,y|1m,b,r,z,h,1,a,1,d,1,u|1j,2,2,9,r,z,f,1,1,1,9,1,e,1,u|1h,2,4,5,1,1,r,x,1,3,e,2,e,2,6,1,1,1,v|1g,2,12,x,i,3,a,1,1,4,13|1e,4,11,11,e,3,a,6,7,1,v|1a,1,1,5,11,v,2,5,c,4,9,6,6,1,w|17,7,14,u,1,8,9,6,6,7,7,1,v|d,1,r,5,3,1,8,2,t,t,2,9,8,6,5,6,2,1,11|14,5,3,2,5,1,v,t,1,b,6,9,3,8,1,1,10|14,4,7,2,y,r,2,b,5,b,1,c,y|10,1,1,5,a,1,w,q,1,8,1,1,6,r,v|z,1,1,6,8,1,x,p,1,7,4,w,u|z,7,8,1,y,v,1,10,t|y,9,1,2,2,2,z,t,1,10,s|v,1,1,f,z,d,2,3,4,16,4,1,n|u,j,x,a,b,15,4,2,m|s,l,x,8,a,1,1,13,3,1,2,4,i|r,l,w,2,2,4,5,1,2,17,2,1,4,2,h|q,l,u,4,9,2,1,a,2,t,3,1,5,1,h|p,m,s,4,8,e,1,t,1,3,5,1,g|o,n,q,5,4,1,2,4,2,1,3,3,1,x,4,1,g|o,m,s,4,1,1,2,5,4,4,1,z,3,1,e|n,p,o,c,2,6,2,x,h|m,n,4,1,k,1i,g|l,l,1,1,2,2,j,1j,d|k,o,k,1,1,1e,e|i,h,1,8,g,4,1,1c,4,1,7|h,g,1,7,g,3,3,1,2,14,6,2,6|g,e,3,6,h,1,5,1,2,11,6,2,5|7,2,6,c,5,5,m,2,2,z,5,2,5|6,2,4,d,5,2,m,4,3,10,2,1,4|4,k,5,1,7,1,d,4,1,11,2,3,1|4,k,5,1,4,2,d,3,1,14|4,k,1,3,4,3,4,2,6,15|0,3,2,i,2,2,2,5,a,5,1,1,1,u|0,1,2,b,5,2,1,2,3,5,a,5,2,r|4,4,5,5,1,3,3,6,8,2,8,i,3|a,4,2,3,4,5,i,9,2,2,5|9,2,1,5,3,6,c,1,3,8,2,1,5|a,1,2,2,3,6,f,4,3,1,5|8,1,3,9,4,1,a,1,9|a,2,1,5,4,1,h|8,1,1,6,a,1,7|8,2,1,1,g|m'.split('|').forEach((row,j)=>{const la=(-56+j*st)*Math.PI/180,rl=row.split(',').map(v=>parseInt(v,36)),n=rl.reduce((a,b)=>a+b,0);let i=0,on=0;rl.forEach(k=>{if(on)for(let m=0;m<k;m++){const lo=(-180+360*(i+m)/n)*Math.PI/180;out.push([Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)])}i+=k;on^=1})});return out})();
 const V=(lo,la)=>{lo*=Math.PI/180;la*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};
+const GRAT=(()=>{const o=[];for(let l=-180;l<180;l+=30)o.push(Array.from({length:49},(_,i)=>V(l,-72+i*3)));for(let a=-60;a<=60;a+=30)o.push(Array.from({length:91},(_,i)=>V(i*4,a)));return o})();
 const PKv=V(72.3,34.2),IAv=V(-94.01,41.33);
 function globe(c,A,B,t){
   const[x,w,h]=fit(c),om=Math.acos(dot(A,B)),sl=k=>{const a=Math.sin((1-k)*om)/Math.sin(om),b=Math.sin(k*om)/Math.sin(om);return A.map((v,i)=>v*a+B[i]*b)};
@@ -1114,13 +1158,19 @@ function globe(c,A,B,t){
   const P=sl(t),F=crs(N,P),R=crs(F,P),be=lerp(b0,b1,t),cb=Math.cos(be),sb=Math.sin(be);
   /* screen axes: rotate forward/right so the plane heads at bearing `be` */
   const ux=[0,1,2].map(i=>F[i]*sb+R[i]*cb),uy=[0,1,2].map(i=>F[i]*cb-R[i]*sb);
-  const r=Math.min(w*.44,h*.4),cx=w/2,cy=h*.46,pr=p=>[cx+dot(p,ux)*r,cy-dot(p,uy)*r,dot(p,P)];
-  x.fillStyle='#2e5da8';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
-  x.fillStyle='#ebe7dc';for(const p of LAND){const z=dot(p,P);if(z<.04)continue;const s=(.7+1.5*z)*r/330;x.globalAlpha=.25+.75*z;x.fillRect(cx+dot(p,ux)*r-s,cy-dot(p,uy)*r-s,s*2,s*2)}x.globalAlpha=1;
-  x.strokeStyle='#e4f43c';x.lineWidth=3;x.lineCap='round';x.beginPath();let pen=false;for(let k=0;k<=60;k++){const q=pr(sl(t*k/60));if(q[2]>0){pen?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);pen=true}else pen=false}x.stroke();
-  x.setLineDash([2,9]);x.strokeStyle='rgba(235,231,220,.75)';x.beginPath();pen=false;for(let k=0;k<=60;k++){const q=pr(sl(lerp(t,1,k/60)));if(q[2]>0){pen?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);pen=true}else pen=false}x.stroke();x.setLineDash([]);
-  [A,B].forEach((p,i)=>{const q=pr(p);if(q[2]<0)return;x.fillStyle=i?'#d32f2a':'#f5c400';x.beginPath();x.arc(q[0],q[1],8,0,7);x.fill();x.strokeStyle='#ebe7dc';x.lineWidth=2.5;x.stroke()});
-  x.save();x.translate(cx,cy);x.rotate(be-Math.PI/2);x.scale(2.2,2.2);x.translate(-12,-12);x.fillStyle='#fff';x.strokeStyle='#1f3a8f';x.lineWidth=1.2;const pp=new Path2D($('#pl path').getAttribute('d'));x.stroke(pp);x.fill(pp);x.restore();
+  const mob=w<760,r=Math.min(w*.43,h*.345)*(1-.07*Math.sin(Math.PI*t)),cx=w/2,cy=h*(mob?.45:.43),pr=(p,k=1)=>[cx+dot(p,ux)*r*k,cy-dot(p,uy)*r*k,dot(p,P)];
+  const vis=q=>q[2]>0||Math.hypot(q[0]-cx,q[1]-cy)>r;
+  let g=x.createRadialGradient(cx,cy,r*.96,cx,cy,r*1.2);g.addColorStop(0,'rgba(120,160,225,.30)');g.addColorStop(1,'rgba(120,160,225,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*1.2,0,7);x.fill();
+  g=x.createRadialGradient(cx-r*.38,cy-r*.45,r*.1,cx,cy,r*1.02);g.addColorStop(0,'#3b6dbb');g.addColorStop(.6,'#2a55a0');g.addColorStop(1,'#182f73');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  x.strokeStyle='rgba(235,231,220,.10)';x.lineWidth=1;x.beginPath();for(const L of GRAT){let pen=false;for(const p of L){const z=dot(p,P);if(z>0){const q=pr(p);pen?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);pen=true}else pen=false}}x.stroke();
+  const B8=[[],[],[],[],[],[]];for(const p of LAND){const z=dot(p,P);if(z>.03)B8[Math.min(5,z*6|0)].push(cx+dot(p,ux)*r,cy-dot(p,uy)*r)}
+  x.fillStyle='#f1ede2';B8.forEach((b,i)=>{const s=(.55+.2*i)*r/330+.15;x.globalAlpha=.22+i*.135;x.beginPath();for(let k=0;k<b.length;k+=2){x.moveTo(b[k]+s,b[k+1]);x.arc(b[k],b[k+1],s,0,6.3)}x.fill()});x.globalAlpha=1;
+  /* the route floats above the ground */
+  const alt=s=>1+.16*Math.sin(Math.PI*s),seg=(s0,s1,n,fn)=>{for(let i=0;i<n;i++){const a=lerp(s0,s1,i/n),b=lerp(s0,s1,(i+1)/n),p=pr(sl(a),alt(a)/alt(t)),q=pr(sl(b),alt(b)/alt(t));if(vis(p)&&vis(q)&&p[2]>-.35){fn(i/n);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}}};
+  x.lineCap='round';x.lineWidth=1.4;seg(t,1,70,i=>x.strokeStyle=Math.round(i*70)%2?'rgba(235,231,220,0)':'rgba(235,231,220,.6)');
+  x.lineWidth=2.2;seg(0,t,60,i=>x.strokeStyle=`rgba(228,244,60,${.12+.88*i})`);
+  [A,B].forEach(p=>{const q=pr(p);if(q[2]<.05)return;x.fillStyle='#ebe7dc';x.beginPath();x.arc(q[0],q[1],3.6,0,7);x.fill();x.strokeStyle='rgba(235,231,220,.55)';x.lineWidth=1.2;x.beginPath();x.arc(q[0],q[1],9,0,7);x.stroke()});
+  const ps=1.05+.35*Math.sin(Math.PI*t);x.save();x.translate(cx,cy);x.rotate(be-Math.PI/2);x.scale(ps,ps);x.translate(-12.55,-12);x.shadowColor='rgba(8,14,40,.55)';x.shadowBlur=10;x.shadowOffsetY=5+12*Math.sin(Math.PI*t);x.fillStyle='#fff';x.fill(PLP);x.restore();
 }
 const fly=$('#fly'),back=$('#back'),kmn=$('.kmn');
 function flyFrame(){
@@ -1139,10 +1189,19 @@ function yearFrame(){
 mbs.forEach((b,i)=>b.onclick=()=>{const x=cl(mos[i].offsetLeft-vw*.18,0,yW);goTo(year.getBoundingClientRect().top+scrollY+x*.62)});
 
 /* ---------- one week: picker, film, one over of cricket ---------- */
-const picks=$$('#picks button'),show=$('#show'),media=$$('.v>img,.v>video',show),cp=$('#showcp'),av=$('#attan'),aSnd=$('#attanSnd'),gplay=$('#gplay'),gm=$('#gm');
-function pick(i){picks.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});media.forEach((m,k)=>m.classList.toggle('cur',k===i));show.style.aspectRatio=picks[i].dataset.a;cp.textContent=picks[i].dataset.c;gplay.hidden=i!==0;aSnd.hidden=i!==1;if(i===1)av.play().catch(()=>{});else av.pause();if(i!==0)gEnd()}
-picks.forEach((b,i)=>b.onclick=()=>pick(i));
-aSnd.onclick=()=>{av.muted=!av.muted;aSnd.textContent=av.muted?'Sound off':'Sound on'};
+const week=$('#week'),picks=$$('#picks button'),show=$('#show'),media=$$('.v>img,.v>video',show),cp=$('#showcp'),av=$('#attan'),aSnd=$('#attanSnd'),gplay=$('#gplay'),gm=$('#gm');
+let wI=-1,avOn=false,avMute=false,avT=0;
+function pick(i){if(i===wI)return;wI=i;picks.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});media.forEach((m,k)=>m.classList.toggle('cur',k===i));show.style.aspectRatio=picks[i].dataset.a;cp.textContent=picks[i].dataset.c;gplay.hidden=i!==1;aSnd.hidden=i!==0;if(i!==1)gEnd()}
+const sndLab=()=>aSnd.textContent=av.muted?'Tap for sound':'Sound on';
+function primeAttan(){try{av.muted=false;av.volume=0;const p=av.play();av.pause();p&&p.catch(()=>{});av.currentTime=0}catch(e){}}
+function fade(to){clearInterval(avT);avT=setInterval(()=>{const v=av.volume+(to-av.volume)*.18;av.volume=cl(v);if(Math.abs(v-to)<.03){av.volume=to;clearInterval(avT);if(!to)av.pause()}},40)}
+function attanStart(){av.muted=avMute;if(!avMute)av.volume=.02;av.play().then(()=>{sndLab();if(!av.muted)fade(1)}).catch(e=>{if(e.name==='NotAllowedError'){av.muted=true;av.play().catch(()=>{});sndLab()}})}
+function weekFrame(){const r=week.getBoundingClientRect(),near=r.top<vh*.45&&r.bottom>vh*.55;if(seen(r)||wI<0)pick(Math.min(5,Math.floor(cl(-r.top/((r.height-vh)||1))*6)));
+  const on=near&&wI===0&&!sAuto;if(on!==avOn){avOn=on;on?attanStart():fade(0)}}
+picks.forEach((b,i)=>b.onclick=()=>goTo(week.getBoundingClientRect().top+scrollY+(i+.5)/6*(week.offsetHeight-vh)));
+aSnd.onclick=e=>{e.stopPropagation();avMute=!av.muted;av.muted=avMute;if(!avMute){clearInterval(avT);av.volume=1;av.play().catch(()=>{})}sndLab()};
+addEventListener('pointerdown',e=>{if(avOn&&av.muted&&!avMute&&e.target!==aSnd){av.muted=false;av.volume=1;av.play().then(sndLab).catch(()=>{av.muted=true})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)av.pause();else if(avOn)av.play().catch(()=>{})});
 const ball=$('#gball'),call=$('#gcall'),gsc=$('#gsc'),gtip=$('#gtip');let G=null;
 function gEnd(){G=null;gm.classList.remove('on')}
 function gBowl(){
@@ -1160,17 +1219,20 @@ function swing(){if(!G||G.over||G.hit||performance.now()<G.t0)return;const d=Mat
 gm.addEventListener('pointerdown',swing);
 addEventListener('keydown',e=>{if(G&&e.key===' '){e.preventDefault();swing()}});
 gplay.onclick=()=>{gplay.hidden=true;gm.classList.add('on');gtip.hidden=false;gtip.textContent='Tap when the ball reaches the bat';gsc.textContent='0';G={n:0,runs:0};gBowl()};
-pick(0);
 
 /* ---------- 400 roses ---------- */
-const eid=$('#eid'),rosec=$('#rosec'),rosen=$('#rosen'),roseI=new Image();
-const RO=(()=>{const r=seed(41),a=[];for(let i=0;i<400;i++){const e=Math.pow(r(),1.7);let x=r();const y=1.05-e*(vw<760?.27:x>.5?.36:.29)-Math.pow(Math.abs(x-.52)*2,3)*.1*r();a.push({x,y,a:(r()-.5)*3.4,s:.7+r()*.5,d:i/400})}return a.sort((p,q)=>p.d-q.d)})();
+const eid=$('#eid'),rosec=$('#rosec'),rosen=$('#rosen'),roseI=new Image(),hugT=$('.hugt'),eBg=$('.bg',eid),eScr=$('.scrim'),eCnt=$('.cnt4');
+/* 400 cells over the whole screen, filled from the bottom up, so the last rose closes the picture */
+let RO=[],roKey='';
+function rosePlan(w,h){const key=w+'x'+h;if(key===roKey)return;roKey=key;const cs=Math.sqrt(w*h/400),c=Math.max(4,Math.round(w/cs)),n=Math.ceil(400/c),r=seed(41),a=[];for(let i=0;i<400;i++){const row=Math.floor(i/c),col=i%c;a.push({x:(col+.5+(r()-.5)*.7+(row%2?.25:-.25))/c*w,y:h-(row+.35+(r()-.5)*.6)/n*h*1.1,a:(r()-.5)*1.5,s:.92+r()*.34,k:row+r()*2.6})}a.sort((p,q)=>p.k-q.k).forEach((o,i)=>o.i=i);RO=a.slice().sort((p,q)=>p.y-q.y);RO.H=Math.max(w/c,h/n)*5.2}
 roseI.onload=()=>eidFrame();
 function eidFrame(){
   const r=eid.getBoundingClientRect();if(r.top>vh*2||r.bottom<0)return;if(!roseI.src)roseI.src='img/rose.webp';if(!seen(r))return;
-  const p=RM?1:prog(eid),n=cl(p/.72)*400;rosen.textContent=Math.round(n);eid.classList.toggle('end',p>.7);
-  const[x,w,h]=fit(rosec);if(!roseI.width)return;const H=Math.min(190,Math.max(96,w*.12)),W=H*roseI.width/roseI.height;
-  for(let i=0;i<n+26&&i<400;i++){const o=RO[i],k=cl((n+26-i)/26),e=1-(1-k)*(1-k);x.save();x.translate(o.x*w,lerp(-H,o.y*h,e*e));x.rotate(o.a+(1-e)*2.4);x.scale(o.s,o.s);x.drawImage(roseI,-W/2,-H/2,W,H);x.restore()}
+  const p=RM?.2:prog(eid),n=cl((p-.27)/.55)*400;rosen.textContent=Math.round(n);eid.classList.toggle('end',p>.8);
+  hugT.style.opacity=RM?1:cl((vh*.5-r.top)/(vh*.4))*(1-cl((p-.27)/.1));eBg.style.transform=`scale(${lerp(1.06,1,cl(p/.27))})`;eCnt.style.opacity=cl((p-.3)/.07);eScr.style.opacity=cl((p-.42)/.25);
+  const[x,w,h]=fit(rosec);if(!roseI.width||!n)return;rosePlan(w,h);const H=RO.H,W=H*roseI.width/roseI.height;
+  /* settled roses tuck in behind the ones below them; falling ones pass in front */
+  for(const fall of[0,1])for(const o of RO){if(o.i>=n)continue;const k=n>=400?1:cl((n-o.i)/24);if((k<1?1:0)!==fall)continue;const e=k*k;x.save();x.translate(o.x,lerp(-H*.4,o.y,e));x.rotate(o.a+(1-k)*2);x.scale(o.s,o.s);x.drawImage(roseI,-W/2,-H*.17,W,H);x.restore()}
 }
 
 /* ---------- Kissan phone ---------- */
@@ -1208,21 +1270,23 @@ exp('s2');
 const tog=$('#tog');tog.onclick=()=>{const off=tog.classList.toggle('off');tog.setAttribute('aria-pressed',!off);$('#togt').textContent=off?'Wi-Fi off. Still works':'Wi-Fi on'};
 
 /* ---------- videos only play on screen ---------- */
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v===av){if(!e.isIntersecting)v.pause();else if(v.classList.contains('cur'))v.play().catch(()=>{});return}e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15});
-[$('#vid'),$('#vid2'),av].forEach(v=>vio.observe(v));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15});
+[$('#vid'),$('#vid2')].forEach(v=>vio.observe(v));
 $('#snd2').onclick=e=>{const v=$('#vid2');v.muted=!v.muted;e.target.textContent=v.muted?'Sound off':'Sound on'};
 
 /* ---------- certificates: a pile you can flick ---------- */
-const pile=$('#pile'),pf=$$('figure',pile),led=$$('#ledger li');let top0=0;const tilt=pf.map((_,i)=>((i*37)%11-5)*.9);
-function pileDraw(dx=0,dy=0){const W=pile.clientWidth,H=pile.clientHeight;pf.forEach((f,i)=>{const im=$('img',f),a=im.getAttribute('width')/im.getAttribute('height'),w=Math.min(W*.92,H*.9*a,W*(a>2?.86:.92)),d=clampI(i-top0,pf.length);im.style.width=w+'px';f.style.zIndex=pf.length-d;f.style.opacity=d>5?0:1;f.style.pointerEvents=d?'none':'auto';f.style.transform=`translate(-50%,-50%) translate(${d?tilt[i]*2.2:dx}px,${d?Math.min(d,5)*5-8:dy}px) rotate(${d?tilt[i]:dx*.03}deg)`});led.forEach((l,i)=>l.classList.toggle('on',i===top0))}
-function pileGo(i,dir=1){const f=pf[top0];if(RM){top0=clampI(i,pf.length);pileDraw();return}f.style.transform=`translate(-50%,-50%) translate(${dir*pile.clientWidth*.75}px,-30px) rotate(${dir*14}deg)`;const nx=clampI(i,pf.length);setTimeout(()=>{top0=nx;pileDraw()},230)}
-let pd=null;pile.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,t:performance.now()};pile.setPointerCapture(e.pointerId);pf[top0].classList.add('drag')});
+const pile=$('#pile'),pf=$$('figure',pile),led=$$('#ledger li');const proof=$('#proof');let top0=-1;const tilt=pf.map((_,i)=>((i*37)%11-5)*.8),PN=pf.length;
+function pileDraw(dx=0,dy=0){const W=pile.clientWidth,H=pile.clientHeight,n=Math.max(0,top0);pf.forEach((f,i)=>{const im=$('img',f),a=im.getAttribute('width')/im.getAttribute('height'),w=Math.min(W*.92,H*.92*a),d=i-n,out=d<0,sd=i%2?1:-1;im.style.width=w+'px';f.style.zIndex=out?PN+5-n+i:PN-d;f.style.opacity=out||d>4?0:1;f.style.pointerEvents=d?'none':'auto';f.style.transform=out?`translate(-50%,-50%) translate(${sd*W*.62}px,${-H*.12}px) rotate(${sd*13}deg)`:`translate(-50%,-50%) translate(${d?tilt[i]*2.2:dx}px,${d?Math.min(d,4)*5-8:dy}px) rotate(${d?tilt[i]:dx*.03}deg)`});led.forEach((l,i)=>l.classList.toggle('on',i===n))}
+let pd=null;
+function proofFrame(){const r=proof.getBoundingClientRect();if(!seen(r)&&top0>=0)return;const i=Math.min(PN-1,Math.floor(cl(-r.top/((r.height-vh)||1))*PN));if(i!==top0&&!pd){top0=i;pileDraw()}}
+const pileGo=i=>goTo(proof.getBoundingClientRect().top+scrollY+(Math.min(PN-1,Math.max(0,i))+.5)/PN*(proof.offsetHeight-vh));
+pile.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,t:performance.now()};pile.setPointerCapture(e.pointerId);pf[top0].classList.add('drag')});
 pile.addEventListener('pointermove',e=>{if(pd)pileDraw(e.clientX-pd.x,(e.clientY-pd.y)*.3)});
-const pEnd=e=>{if(!pd)return;const dx=e.clientX-pd.x,q=performance.now()-pd.t;pd=null;pf[top0].classList.remove('drag');if(Math.abs(dx)>70||(Math.abs(dx)>25&&q<220))pileGo(top0+1,Math.sign(dx));else if(Math.abs(dx)<6&&e.type==='pointerup'){pileDraw();certOpen()}else pileDraw()};
+const pEnd=e=>{if(!pd)return;const dx=e.clientX-pd.x,q=performance.now()-pd.t;pd=null;pf[top0].classList.remove('drag');pileDraw();if(Math.abs(dx)>70||(Math.abs(dx)>25&&q<220))pileGo(top0+1);else if(Math.abs(dx)<6&&e.type==='pointerup')certOpen()};
 pile.addEventListener('pointerup',pEnd);pile.addEventListener('pointercancel',pEnd);
 function certOpen(){const im=$('img',pf[top0]);li.src=im.src;li.alt=im.alt;$('#lbCap').textContent=$('div',led[top0]).firstChild.textContent;lb.classList.add('open')}
-$('#pnext').onclick=()=>pileGo(top0+1);$('#pprev').onclick=()=>pileGo(top0-1,-1);$('#popen').onclick=certOpen;
-led.forEach((l,i)=>$('button',l).onclick=()=>{if(i!==top0)pileGo(i,i>top0?1:-1)});
+$('#pnext').onclick=()=>pileGo(top0+1);$('#pprev').onclick=()=>pileGo(top0-1);$('#popen').onclick=certOpen;
+led.forEach((l,i)=>$('button',l).onclick=()=>pileGo(i));
 addEventListener('resize',()=>{yearSize();pileDraw()});
 
 /* ---------- medal on a ribbon ---------- */
@@ -1241,34 +1305,13 @@ const shp={c:d=>`<circle cx="100" cy="62" r="56" ${d}/><circle cx="100" cy="62" 
 let passSeen=false;
 function passport(){
   const last='fin',n=ST.filter(s=>s[0]!==last&&got.has(s[0])).length;$('#passn').textContent=`${n} of 7`;$('#passt').textContent=n===7?'You saw everything. One page left.':'Your visit, stamped. The blank ones are places you skipped.';
-  $('#stamps').innerHTML=ST.map(([id,a,b,s,r,c],i)=>{const ok=id!==last&&got.has(id),f=a.length>9?25:32;return `<button class="${ok?'ok hit':'no'}" data-id="${id}" style="--c:${c};--r:${r}deg;animation-delay:${i*170}ms" aria-label="${a}${ok?', visited':id===last?', reserved':', not visited yet'}"><svg viewBox="0 0 200 124" fill="none" stroke="currentColor" stroke-width="4" ${ok?'':'stroke-dasharray="6 6"'}>${shp[s]('')}<g stroke="none" fill="currentColor" text-anchor="middle"><text x="100" y="${68}" style="font:${s==='c'&&a.length>5?26:f}px var(--D);text-transform:uppercase">${a}</text><text x="100" y="86" style="font:600 ${s==='c'?8.2:11}px var(--T)">${id===last?'Reserved, Fall 2027':b}</text></g></svg></button>`}).join('');
+  $('#stamps').innerHTML=ST.map(([id,a,b,s,r,c],i)=>{const ok=id!==last&&got.has(id),f=a.length>9?23:s==='o'?30:29;return `<button class="${ok?'ok hit':'no'}" data-id="${id}" style="--c:${c};--r:${r}deg;animation-delay:${i*170}ms" aria-label="${a}${ok?', visited':id===last?', reserved':', not visited yet'}"><svg viewBox="0 0 200 124" fill="none" stroke="currentColor" stroke-width="4" ${ok?'':'stroke-dasharray="6 6"'}>${shp[s]('')}<g stroke="none" fill="currentColor" text-anchor="middle"><text x="100" y="${68}" style="font:600 ${s==='c'?26:f}px var(--D);letter-spacing:-.02em">${a}</text><text x="100" y="86" style="font:600 ${s==='c'?8.2:11}px var(--T)">${id===last?'Reserved, Fall 2027':b}</text></g></svg></button>`}).join('');
   $$('#stamps button').forEach(b=>b.onclick=()=>b.dataset.id==='fin'?0:jump(b.dataset.id));
 }
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!passSeen){passSeen=true;passport()}else if(!e.isIntersecting)passSeen=false}),{threshold:.25}).observe($('#pass'));
 
-/* ---------- the 60-second version ---------- */
-const TS=[
- {i:'speech',c:'#1f3a8f',h:'It starts with a microphone.',p:'I’m Ahmad, from Khyber Pakhtunkhwa, Pakistan. This is an early speech, on a school stage.',o:'50% 40%'},
- {i:'family',c:'#d32f2a',h:'Then a year in Iowa.',p:'The U.S. State Department’s YES scholarship sent me to Winterset. I gained a host family.',o:'45% 50%'},
- {i:'cricket',c:'#1f3a8f',h:'I brought Pakistan with me.',p:'Cricket, Attan, mehndi and the bansuri, taught to more than 300 people.',o:'40% 22%'},
- {i:'rose_senior',c:'#7d1f1c',h:'400 roses and gifts for Eid.',p:'Handed out in March 2025. That month I was named the YES program’s Student of the Month.',o:'50% 35%'},
- {i:'welder',c:'#2e5da8',h:'I make things by hand.',p:'A folding chair, a stamped tag, a ring, and weld beads that got straighter.',o:'50% 30%'},
- {n:'1,000+',ns:'clamp(100px,19vw,360px)',c:'#1f3a8f',nc:'#e4f43c',h:'After the 2025 floods, we built Kissan.',p:'It texts weather warnings in Urdu to farmers in 7 villages, with no internet. I led the automation.'},
- {i:'goatprep',c:'#1c5a40',h:'GoatPrep is free, for everyone.',p:'An SAT practice site I designed and built. It’s open source and live at goatprep.me.',o:'0% 40%'},
- {n:'5 × 10 × 2',ns:'clamp(70px,10vw,170px)',c:'#d32f2a',nc:'#ebe7dc',h:'I tested five chatbots for gender bias.',p:'Now I’m building Hairan, an offline circuit lab for schools in my province.'},
- {i:'dance',c:'#1f3a8f',h:'And I still dance.',p:'Attan, back home in 2026.',o:'25% 50%'},
- {i:'suit',c:'#2e5da8',h:'Next: your campus.',p:'Computer Science, Fall 2027. Thank you for the minute.',o:'50% 20%',end:1}];
-const tseg=$('#tseg'),tt=$('#tt'),tph=$('#tph'),tP=$('#tP');tseg.innerHTML=TS.map(()=>'<i></i>').join('');const segs=$$('i',tseg);let ti=0,tk=0,tl=0,tpause=false,tFocus=null;const TD=6000;
-function tShow(i){ti=i;tk=0;const s=TS[i];tour.style.background=s.c;segs.forEach((e,k)=>e.style.setProperty('--p',k<i?1:0));tt.innerHTML=`<h2>${s.h}</h2><p>${s.p}</p>${s.end?'<button class="big-btn" style="margin-top:30px">Now the full story</button>':''}`;tph.innerHTML=s.i?`<img src="img/${s.i}.webp" alt="" style="object-position:${s.o}">`:`<div class="bign" style="color:${s.nc};${s.ns?'font-size:'+s.ns:''}">${s.n}</div>`;const b=$('.big-btn',tt);if(b)b.onclick=()=>{tClose();if(!entered)enter();else goTo(0)};const nx=TS[i+1];if(nx&&nx.i)new Image().src=`img/${nx.i}.webp`}
-function tRun(t){if(!tour.classList.contains('open'))return;const d=tl?Math.min(100,t-tl):0;tl=t;if(!tpause&&tk<TD){tk+=d;segs[ti].style.setProperty('--p',cl(tk/TD));if(tk>=TD&&ti<TS.length-1)tShow(ti+1)}requestAnimationFrame(tRun)}
-function tOpen(){tFocus=document.activeElement;tour.classList.add('open');tpause=false;tP.textContent='Pause';tl=0;tShow(0);requestAnimationFrame(tRun);$('#tX').focus({preventScroll:true})}
-function tClose(){tour.classList.remove('open');tFocus?.focus?.({preventScroll:true})}
-const tNext=()=>ti<TS.length-1&&tShow(ti+1),tPrev=()=>tShow(Math.max(0,ti-1)),tPz=()=>{tpause=!tpause;tP.textContent=tpause?'Play':'Pause'};
-$$('[data-tour]').forEach(b=>b.onclick=tOpen);$('#tX').onclick=tClose;$('#tL').onclick=tPrev;$('#tR').onclick=tNext;tP.onclick=tPz;
-addEventListener('keydown',e=>{if(!tour.classList.contains('open'))return;if(e.key==='Escape')tClose();else if(e.key==='ArrowRight')tNext();else if(e.key==='ArrowLeft')tPrev();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tPz()}});
-
 let ly=scrollY;function navHide(){const y=scrollY,d=y-ly;if(!document.body.classList.contains('free')||d<-2)nav.classList.remove('away');else if(d>2)nav.classList.add('away');ly=y}
-window.__more=()=>{navHide();flyFrame();yearFrame();eidFrame();routeFrame()};
+window.__more=()=>{navHide();flyFrame();yearFrame();weekFrame();eidFrame();proofFrame();routeFrame()};
 yearSize();pileDraw();document.fonts?.ready.then(()=>{yearSize();frame()});addEventListener('load',()=>{yearSize();pileDraw();frame()});frame();
 }
 </script>
